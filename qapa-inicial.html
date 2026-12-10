@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar de Autonomia • QAPA Inicial &amp; Plano de atividade</title>
+<meta name="claude:search" content="QAPA Inicial (Capítulo 3, página 21 do e-book): Questionário de Autoinforme dos Processos Autorregulatórios com 3 questões de múltipla escolha e justificativa reflexiva, feedback imediato por alternativa e uma questão discursiva; depois, Micro-Oficina de Planejamento (Plano de atividade AAR + Letramento Científico) com recorte temático, meta de tempo, fontes científicas e compromisso de integridade. Gera o Portfólio Diagnóstico Inicial, copia e imprime em PDF. Salva no navegador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+if(window.tailwind)tailwind.config={theme:{extend:{colors:{papel:'#FAF9F6',petroleo:'#16324F',terracota:'#C85A32',salvia:'#4A7C6F'},fontFamily:{titulo:['Montserrat','system-ui','sans-serif'],texto:['Inter','system-ui','sans-serif']}}}}
+</script>
+<style>
+/* VOICE: formativo, sem nota — um ponto de partida honesto antes das missões.
+   IDEA: a ficha diagnóstica da Missão 1 (pág. 21), seguida da folha de planejamento.
+   COLOUR and TYPE: papel #FAF9F6, petróleo #16324F, terracota #C85A32, sálvia #4A7C6F; Montserrat + Inter.
+   LAYOUT: uma coluna de até 760px; duas etapas e um portfólio final. */
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light}
+body{margin:0;background:#FAF9F6;color:#1f2a36;font-family:Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;text-wrap:balance}
+.cartao{background:#fff;border:1px solid #ece8df;border-radius:18px;box-shadow:0 1px 2px rgba(22,50,79,.05)}
+.num{flex:none;width:36px;height:36px;border-radius:50%;background:#16324F;color:#fff;display:grid;place-items:center;font:700 15px Montserrat,sans-serif;transition:background .2s}
+.cartao.ok .num{background:#4A7C6F}
+.cartao.rev .num{background:#C85A32}
+.tag{font:600 12px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#C85A32}
+.op{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border:1.5px solid #dcd8cf;border-radius:14px;background:#fff;font-size:15.5px;line-height:1.5;color:#1f2a36;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+.op:hover{border-color:#16324F}
+.op .bola{flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;border:2px solid #b9b3a7;display:grid;place-items:center;transition:border-color .15s}
+.op[aria-checked="true"] .bola::after{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.op[aria-checked="true"][data-tom="ok"]{border-color:#4A7C6F;background:#f2f7f5}
+.op[aria-checked="true"][data-tom="ok"] .bola{border-color:#4A7C6F;color:#4A7C6F}
+.op[aria-checked="true"][data-tom="rev"]{border-color:#C85A32;background:#fdf5ef}
+.op[aria-checked="true"][data-tom="rev"] .bola{border-color:#C85A32;color:#C85A32}
+.op:focus-visible,button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #C85A32;outline-offset:2px}
+.fb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease,opacity .4s ease,margin .4s ease;opacity:0;margin-top:0}
+.fb.on{grid-template-rows:1fr;opacity:1;margin-top:16px}
+.fb>div{overflow:hidden}
+.fb-box{border-radius:14px;padding:14px 16px;border-left:4px solid;line-height:1.6;font-size:15.5px}
+.fb-ok{background:#eaf2ef;border-color:#4A7C6F;color:#1f3d36}
+.fb-rev{background:#fbefe5;border-color:#C85A32;color:#5a2a17}
+.campo{width:100%;border:1.5px solid #dcd8cf;border-radius:14px;padding:12px 14px;font:inherit;font-size:15.5px;line-height:1.55;background:#fff;color:#1f2a36;resize:vertical;transition:border-color .15s}
+.campo:focus{border-color:#16324F;outline:none}
+.campo.erro{border-color:#C85A32;background:#fffaf6}
+.rotulo{font:700 14px Montserrat,sans-serif;color:#16324F}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1.5px solid #dcd8cf;border-radius:14px;background:#fff;cursor:pointer;font-size:15.5px;line-height:1.5;transition:border-color .15s,background .15s}
+.chk:hover{border-color:#16324F}
+.chk input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:#4A7C6F;cursor:pointer}
+.chk:has(input:checked){border-color:#4A7C6F;background:#f2f7f5}
+.chk.erro{border-color:#C85A32;background:#fffaf6}
+.btn{min-height:44px;padding:10px 20px;border-radius:999px;font-weight:600;font-family:Montserrat,system-ui,sans-serif;font-size:15px;transition:background .15s,opacity .15s}
+.passo{display:flex;align-items:center;gap:8px;font:600 13px Montserrat,sans-serif;color:rgba(255,255,255,.65)}
+.passo i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.4);font-size:12px}
+.passo.atual{color:#fff}.passo.atual i{background:#C85A32;border-color:#C85A32}
+.passo.feito{color:#cfe3dc}.passo.feito i{background:#4A7C6F;border-color:#4A7C6F}
+.salvo{opacity:0;transition:opacity .3s}.salvo.on{opacity:1}
+.fade{animation:entra .45s ease both}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}.fb,.bar{transition:none!important}}
+.rel h3{font:700 15.5px/1.4 Montserrat,sans-serif;color:#16324F}
+.rel .resp{background:#f6f4ef;border-radius:10px;padding:10px 12px;white-space:pre-wrap;line-height:1.55}
+.hidden{display:none}
+.so-print{display:none}
+@media print{
+  .no-print,#etapa1,#etapa2{display:none!important}
+  #etapa3{display:block!important}
+  .so-print{display:block!important}
+  body{background:#fff;font-size:11.5pt}
+  header{background:#fff!important;color:#16324F!important;border-bottom:2px solid #16324F}
+  header *{color:#16324F!important}
+  .cartao{box-shadow:none!important;border:1px solid #ccc!important}
+  .rel section{break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{margin:15mm}
+}
+</style>
+</head>
+<body class="min-h-screen">
+<header class="bg-petroleo text-white">
+  <div class="max-w-3xl mx-auto px-5 pt-8 pb-7">
+    <p class="tag !text-[#f0b49c]">Capítulo 3 • Página 21 • Missão 1</p>
+    <h1 class="mt-2 text-[27px] sm:text-[35px] font-extrabold leading-tight">Radar de Autonomia</h1>
+    <p class="mt-1 text-[17px] sm:text-[19px] font-semibold text-white/95" style="font-family:Montserrat,sans-serif">QAPA Inicial &amp; Plano de atividade</p>
+    <p class="mt-3 text-[14.5px] text-white/85">Questionário de Autoinforme dos Processos Autorregulatórios (QAPA Inicial) • Missão 1: Ponto de Partida, Diagnóstico e Plano de atividade</p>
+    <div class="mt-6 no-print" aria-live="polite">
+      <div class="flex flex-wrap gap-x-5 gap-y-2 mb-3">
+        <span class="passo" id="ps1"><i>1</i>Diagnóstico QAPA</span>
+        <span class="passo" id="ps2"><i>2</i>Plano de atividade</span>
+        <span class="passo" id="ps3"><i>✓</i>Portfólio</span>
+      </div>
+      <div class="flex justify-between text-[13px] font-medium text-white/85 mb-2"><span id="progTxt">0 de 11 itens preenchidos</span><span id="salvo" class="salvo">✓ salvo neste navegador</span></div>
+      <div class="h-2.5 rounded-full bg-white/15 overflow-hidden"><div id="progFill" class="bar h-full bg-terracota rounded-full transition-all duration-500" style="width:0%"></div></div>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-3xl mx-auto px-5 py-8">
+
+  <!-- ETAPA 1 -->
+  <section id="etapa1" aria-labelledby="t1">
+    <div class="cartao p-6 sm:p-7">
+      <p class="tag">Etapa 1</p>
+      <h2 id="t1" class="mt-1 text-petroleo text-[21px] sm:text-[24px] font-extrabold leading-tight">Diagnóstico QAPA Inicial</h2>
+      <p class="mt-3 leading-relaxed"><strong class="text-petroleo">Objetivo:</strong> Mapear seus hábitos atuais de planejamento, organização do tempo e crenças de autoria antes de iniciar as atividades práticas com Inteligência Artificial Generativa (IAGen), articulando a fase de Planejamento/Antecipação (Zimmerman) aos critérios iniciais do Letramento Científico.</p>
+      <p class="mt-3 leading-relaxed rounded-xl p-4 bg-[#eef2f6]"><strong class="text-petroleo">Instrução:</strong> Não existem respostas certas ou erradas, nem atribuição de nota. Responda com sinceridade marcando a opção que melhor descreve sua prática habitual e detalhando sua resposta no espaço indicado.</p>
+    </div>
+    <div id="questoes" class="mt-6 space-y-5"></div>
+    <div class="mt-7 no-print">
+      <button type="button" id="btnAvancar" class="btn w-full sm:w-auto bg-petroleo text-white hover:bg-[#0f2439]">Avançar para o Plano de atividade (Planejamento AAR + LC) →</button>
+      <p id="aviso1" class="mt-3 text-[14px] min-h-[1.25rem] text-terracota" role="status"></p>
+    </div>
+  </section>
+
+  <!-- ETAPA 2 -->
+  <section id="etapa2" class="hidden" aria-labelledby="t2">
+    <div class="cartao p-6 sm:p-7" style="border-top:6px solid #4A7C6F">
+      <p class="tag !text-salvia">Etapa 2 • Micro-Oficina de Planejamento</p>
+      <h2 id="t2" class="mt-1 text-petroleo text-[21px] sm:text-[24px] font-extrabold leading-tight">Meu Plano de atividade (AAR + Letramento Científico)</h2>
+      <p class="mt-3 leading-relaxed">Antes de abrir qualquer ferramenta de IAGen nas próximas missões, registre seu planejamento inicial:</p>
+    </div>
+
+    <div class="mt-5 space-y-5">
+      <article class="cartao p-5 sm:p-7" id="c-recorte">
+        <div class="flex gap-4 items-start"><span class="num" aria-hidden="true">1</span>
+          <div class="flex-1"><label for="recorte" class="block text-petroleo text-[17px] font-bold leading-snug" style="font-family:Montserrat,sans-serif">Recorte temático da trilha</label>
+          <p class="mt-1 text-[15px] text-[#4b5562]">Qual tema ou conceito da sua disciplina você pretende trabalhar nas atividades práticas?</p></div></div>
+        <textarea id="recorte" data-k="recorte" rows="3" class="campo mt-4" placeholder="Ex.: o conceito que vou estudar e por que ele importa na minha disciplina…"></textarea>
+      </article>
+
+      <article class="cartao p-5 sm:p-7" id="c-meta">
+        <div class="flex gap-4 items-start"><span class="num" aria-hidden="true">2</span>
+          <div class="flex-1"><label for="meta" class="block text-petroleo text-[17px] font-bold leading-snug" style="font-family:Montserrat,sans-serif">Meta de tempo e foco (AAR)</label>
+          <p class="mt-1 text-[15px] text-[#4b5562]">Em quais horários e ambiente você realizará as missões, evitando interrupções e pressa?</p></div></div>
+        <textarea id="meta" data-k="meta" rows="3" class="campo mt-4" placeholder="Ex.: dias, horários, local de estudo e o que farei para evitar interrupções…"></textarea>
+      </article>
+
+      <article class="cartao p-5 sm:p-7" id="c-fontes">
+        <div class="flex gap-4 items-start"><span class="num" aria-hidden="true">3</span>
+          <div class="flex-1"><p class="text-petroleo text-[17px] font-bold leading-snug" style="font-family:Montserrat,sans-serif" id="l-fontes">Fontes científicas prévias (Letramento Científico)</p>
+          <p class="mt-1 text-[15px] text-[#4b5562]">Quais materiais confiáveis você consultará antes de formular qualquer comando à IAGen? <span class="text-[13.5px]">(marque uma ou mais)</span></p></div></div>
+        <div id="fontes" class="mt-4 space-y-2.5" role="group" aria-labelledby="l-fontes"></div>
+      </article>
+
+      <article class="cartao p-5 sm:p-7" id="c-comp">
+        <div class="flex gap-4 items-start"><span class="num" aria-hidden="true">4</span>
+          <div class="flex-1"><p class="text-petroleo text-[17px] font-bold leading-snug" style="font-family:Montserrat,sans-serif">Compromisso de integridade</p></div></div>
+        <label class="chk mt-4" id="chkComp"><input type="checkbox" id="compromisso"><span>Declaro o compromisso de não solicitar textos prontos à IAGen, registrar minhas interações com transparência e conferir todas as referências antes de utilizá-las.</span></label>
+      </article>
+    </div>
+
+    <div class="mt-7 flex flex-wrap gap-3 no-print">
+      <button type="button" id="btnVoltar1" class="btn bg-white text-petroleo border-[1.5px] border-petroleo hover:bg-[#eef2f6]">← Voltar ao Diagnóstico</button>
+      <button type="button" id="btnConcluir" class="btn bg-salvia text-white hover:bg-[#3d685d]">Concluir e gerar meu Portfólio</button>
+    </div>
+    <p id="aviso2" class="mt-3 text-[14px] min-h-[1.25rem] text-terracota no-print" role="status"></p>
+  </section>
+
+  <!-- PORTFÓLIO -->
+  <section id="etapa3" class="hidden" aria-labelledby="t3">
+    <div class="cartao fade p-6 sm:p-8" style="border-top:6px solid #4A7C6F">
+      <p class="tag !text-salvia">Relatório final</p>
+      <h2 id="t3" class="mt-1 text-petroleo text-[22px] sm:text-[26px] font-extrabold leading-tight">Portfólio Diagnóstico Inicial</h2>
+      <p class="mt-1 text-[14.5px] text-[#4b5562]">QAPA Inicial + Plano de atividade (AAR + Letramento Científico) • <span id="dataRel"></span></p>
+      <div id="relatorio" class="rel mt-6 space-y-6"></div>
+    </div>
+    <div class="no-print mt-6 cartao p-6 sm:p-7">
+      <h2 class="text-petroleo text-[18px] font-bold">Guardar meu registro</h2>
+      <p class="mt-1 text-[14.5px] text-[#4b5562]">Suas respostas ficam salvas automaticamente neste navegador. Guarde uma cópia para retomar na autorreflexão final da trilha.</p>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <button type="button" id="btnCopiar" class="btn bg-petroleo text-white hover:bg-[#0f2439]">Copiar Registro Completo</button>
+        <button type="button" id="btnImprimir" class="btn bg-white text-petroleo border-[1.5px] border-petroleo hover:bg-[#eef2f6]">Imprimir / Salvar em PDF</button>
+        <button type="button" id="btnEditar" class="btn text-petroleo underline underline-offset-2 px-2">Editar respostas</button>
+        <button type="button" id="btnLimpar" class="btn text-terracota underline underline-offset-2 px-2">Recomeçar</button>
+      </div>
+      <p id="aviso3" class="mt-3 text-[14px] min-h-[1.25rem]" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="max-w-3xl mx-auto px-5 pb-10 text-[13px] text-[#6b7480] no-print">
+  QAPA Inicial do e-book (Capítulo 3, página 21). As respostas ficam salvas apenas neste navegador.
+</footer>
+
+<script>
+{
+const KEY='qapa-inicial';
+const MIN=20; // mínimo de caracteres nas respostas discursivas
+const Q=[
+ {tema:'Análise da tarefa e conhecimento prévio',
+  p:'Antes de iniciar a escrita de um texto acadêmico, você costuma refletir e anotar o que já sabe sobre o tema antes de buscar auxílio em chatbots de IAGen?',
+  ops:['Sempre faço essa verificação do meu conhecimento prévio;','Às vezes declaro o que sei, mas em geral peço para a IAGen gerar ideias primeiro;','Raramente planejo; prefiro que a IAGen escreva a estrutura completa para eu ajustar;','Nunca planejo; uso o texto gerado pela IAGen direto por falta de tempo.'],
+  fb:['Excelente ponto de partida! Ativar o que você já sabe antes de abrir a IAGen impede que o algoritmo conduza o seu raciocínio. No campo abaixo, conte como você faz esse levantamento prévio.',
+      'Atenção a esse hábito: quando pedimos ideias primeiro à máquina, acabamos ancorando nosso texto na estrutura dela, e não na nossa. Use o campo abaixo para explicar o que costuma impedir você de rascunhar antes.',
+      'Alerta de terceirização cognitiva! Sem planejamento prévio, você perde os critérios necessários para julgar se a resposta da IA é verdadeira ou superficial. No campo abaixo, descreva um exemplo de como a falta de tempo ou de roteiro leva você a pular essa etapa.'],
+  j:'Explique a sua resposta com um exemplo real da sua rotina. Descreva o que você costuma fazer para levantar o que já sabe antes de começar a escrever e o que pretende aplicar logo na entrada desta trilha.'},
+ {tema:'Gestão de tempo e organização',
+  p:'Como você gerencia o seu tempo para a realização de trabalhos de escrita acadêmica?',
+  ops:['Elaboro um cronograma de estudos com horários definidos para leitura e revisão;','Tento organizar os horários, mas costumo ajustar conforme ocorrem imprevistos;','Sou muito flexível e costumo deixar a escrita para a última hora;','Não organizo meu tempo e recorro à IAGen de forma apressada para resolver o texto.'],
+  fb:['Ótima estratégia de autorregulação! Reservar tempo específico para leitura e checagem científica é o que diferencia o uso crítico da pressa de copiar e colar.',
+      'Bom começo, mas vale um cuidado: nos imprevistos, a primeira etapa que costumamos cortar é justamente a verificação das fontes científicas. Conte abaixo como você lida com esses ajustes.',
+      'Ponto crítico para esta trilha: a pressa é a principal aliada do plágio algorítmico e das alucinações não detectadas. Descreva abaixo o que mais dificulta sua organização de tempo hoje.'],
+  j:'Descreva como você costuma organizar seu tempo e seu ambiente de estudo quando precisa escrever um texto acadêmico. O que costuma dar certo, o que mais atrapalha sua concentração e o que você planeja ajustar durante estas cinco missões?'},
+ {tema:'Crenças de autoeficácia e agência',
+  p:'Você confia que, se dedicar esforço cognitivo intencional e checar as fontes científicas, é capaz de produzir um texto autoral de alta qualidade sem depender da IAGen?',
+  ops:['Sim, tenho plena convicção de que minha autoria humana é superior ao algoritmo;','Tenho dúvidas sobre meu estilo de escrita, mas sei que posso evoluir com treino;','Confio pouco na minha escrita e me sinto mais seguro com o texto gerado pela IAGen;','Acredito que a IAGen escreve melhor do que eu e por isso delego o texto a ela.'],
+  fb:['Postura autoral sólida! A IAGen pode processar padrões linguísticos, mas apenas você possui intencionalidade científica e compromisso ético com o que assina.',
+      'Você está no caminho certo: escrever bem na academia é uma habilidade treinável, não um dom. A IAGen deve servir como espelho crítico para aprimorar seu estilo, nunca como substituta.',
+      'Cuidado com essa armadilha: a fluência gramatical da máquina cria uma falsa sensação de superioridade, mas esconde erros conceituais e referências inventadas. Explique abaixo por que você sente essa insegurança hoje.'],
+  j:'Explique a sua resposta. O que sustenta a sua posição atual sobre quem é o verdadeiro autor do texto quando há apoio da ferramenta de IAGen?'}
+];
+const Q4={tema:'Síntese estratégica do percurso de aprendizagem',p:'Nos conte um pouco de como você trata seu processo de aprendizagem. Você se considera um(a) estudante estratégico(a) nesse sentido? Por quê?'};
+const FONTES=['Textos/apostilas indicados pelo professor mediador','SciELO','Periódicos CAPES','Google Acadêmico','Livros técnicos da biblioteca'];
+const COMP='Declaro o compromisso de não solicitar textos prontos à IAGen, registrar minhas interações com transparência e conferir todas as referências antes de utilizá-las.';
+const LETRA='abcd';
+const fbIdx=o=>o>=2?2:o;
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const vazio=()=>({etapa:1,op:[null,null,null],just:['','',''],q4:'',recorte:'',meta:'',fontes:[],compromisso:false});
+let st=vazio();
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object'){const v=vazio();
+  st={etapa:[1,2,3].includes(s.etapa)?s.etapa:1,
+      op:Array.isArray(s.op)&&s.op.length===3?s.op.map(x=>Number.isInteger(x)&&x>=0&&x<4?x:null):v.op,
+      just:Array.isArray(s.just)&&s.just.length===3?s.just.map(x=>typeof x==='string'?x:''):v.just,
+      q4:typeof s.q4==='string'?s.q4:'',recorte:typeof s.recorte==='string'?s.recorte:'',meta:typeof s.meta==='string'?s.meta:'',
+      fontes:Array.isArray(s.fontes)?s.fontes.filter(f=>FONTES.includes(f)):[],compromisso:s.compromisso===true}}}catch(e){}
+let tSalvo;
+const salvar=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}const s=$('salvo');s.classList.add('on');clearTimeout(tSalvo);tSalvo=setTimeout(()=>s.classList.remove('on'),1400)};
+const ok=t=>t.trim().length>=MIN;
+
+/* ---------- Etapa 1: montagem ---------- */
+const campoTexto=(id,rot,orient,valor)=>`
+  <div class="mt-5">
+    <label for="${id}" class="rotulo">${rot} <span class="text-terracota" aria-hidden="true">*</span></label>
+    <p class="mt-1 text-[14.5px] leading-relaxed text-[#4b5562]" id="${id}-o">${esc(orient)}</p>
+    <textarea id="${id}" rows="5" class="campo mt-3" aria-describedby="${id}-o ${id}-c" aria-required="true">${esc(valor)}</textarea>
+    <p class="mt-1 text-[12.5px] text-[#6b7480]" id="${id}-c"></p>
+  </div>`;
+$('questoes').innerHTML=Q.map((q,i)=>`
+ <article class="cartao p-5 sm:p-7" id="q${i}">
+  <div class="flex gap-4 items-start">
+   <span class="num" aria-hidden="true">${i+1}</span>
+   <div class="flex-1">
+    <p class="tag">${esc(q.tema)}</p>
+    <h3 class="mt-1 text-petroleo text-[17px] sm:text-[18.5px] font-bold leading-snug" id="p${i}">${esc(q.p)}</h3>
+   </div>
+  </div>
+  <div class="mt-5 space-y-2.5" role="radiogroup" aria-labelledby="p${i}">
+   ${q.ops.map((o,k)=>`<button type="button" class="op" role="radio" aria-checked="false" data-q="${i}" data-o="${k}" data-tom="${k===0?'ok':'rev'}"><span class="bola" aria-hidden="true"></span><span>${esc(o)}</span></button>`).join('')}
+  </div>
+  <div class="fb" id="fb${i}" aria-live="polite"><div><div class="fb-box" id="fbt${i}"></div></div></div>
+  ${campoTexto('j'+i,'Justificativa reflexiva',q.j,st.just[i])}
+ </article>`).join('')+`
+ <article class="cartao p-5 sm:p-7" id="q3">
+  <div class="flex gap-4 items-start">
+   <span class="num" aria-hidden="true">4</span>
+   <div class="flex-1">
+    <p class="tag">${esc(Q4.tema)}</p>
+    <h3 class="mt-1 text-petroleo text-[17px] sm:text-[18.5px] font-bold leading-snug"><label for="q4">${esc(Q4.p)}</label></h3>
+   </div>
+  </div>
+  <textarea id="q4" rows="6" class="campo mt-5" aria-describedby="q4-c" aria-required="true">${esc(st.q4)}</textarea>
+  <p class="mt-1 text-[12.5px] text-[#6b7480]" id="q4-c"></p>
+ </article>`;
+
+/* ---------- Etapa 2: montagem ---------- */
+$('fontes').innerHTML=FONTES.map((f,i)=>`<label class="chk"><input type="checkbox" data-fonte="${i}"><span>${esc(f)}</span></label>`).join('');
+$('recorte').value=st.recorte;$('meta').value=st.meta;$('compromisso').checked=st.compromisso;
+document.querySelectorAll('[data-fonte]').forEach(c=>c.checked=st.fontes.includes(FONTES[+c.dataset.fonte]));
+
+/* ---------- Render ---------- */
+function contador(id,t){const el=$(id+'-c');if(!el)return;const n=t.trim().length;el.textContent=n>=MIN?`✓ ${n} caracteres`:`${n}/${MIN} caracteres mínimos`;el.style.color=n>=MIN?'#4A7C6F':'#6b7480'}
+function itens(){
+  const a=[...st.op.map(o=>o!==null),...st.just.map(ok),ok(st.q4)];
+  const b=[st.recorte.trim().length>0,st.meta.trim().length>0,st.fontes.length>0,st.compromisso];
+  return{a,b,n:[...a,...b].filter(Boolean).length};
+}
+function renderQ(){
+  Q.forEach((q,i)=>{
+    const o=st.op[i],card=$('q'+i);
+    card.querySelectorAll('.op').forEach(b=>{const on=+b.dataset.o===o;b.setAttribute('aria-checked',on);b.tabIndex=(on||(o===null&&b.dataset.o==='0'))?0:-1});
+    card.classList.toggle('ok',o===0);card.classList.toggle('rev',o!==null&&o>0);
+    const fb=$('fb'+i),t=$('fbt'+i);
+    if(o!==null){t.className='fb-box '+(o===0?'fb-ok':'fb-rev');t.textContent=q.fb[fbIdx(o)];fb.classList.add('on')}else fb.classList.remove('on');
+    contador('j'+i,st.just[i]);
+  });
+  contador('q4',st.q4);
+}
+function renderProg(){
+  const {n}=itens();
+  $('progFill').style.width=(n/11*100)+'%';
+  const fim=st.etapa===3;
+  $('progTxt').textContent=fim?'11 de 11 itens • portfólio pronto':`${n} de 11 itens preenchidos`;
+  $('progFill').classList.toggle('bg-salvia',fim);$('progFill').classList.toggle('bg-terracota',!fim);
+  [1,2,3].forEach(k=>{const p=$('ps'+k);p.classList.toggle('atual',k===st.etapa);p.classList.toggle('feito',k<st.etapa)});
+}
+function mostrar(etapa,rolar=true){
+  st.etapa=etapa;salvar();
+  [1,2,3].forEach(k=>$('etapa'+k).classList.toggle('hidden',k!==etapa));
+  if(etapa===3)renderRel();
+  renderProg();
+  if(rolar)window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+
+/* ---------- Eventos Etapa 1 ---------- */
+const box=$('questoes');
+box.addEventListener('click',e=>{
+  const b=e.target.closest('.op');if(!b)return;
+  st.op[+b.dataset.q]=+b.dataset.o;salvar();renderQ();renderProg();
+});
+box.addEventListener('keydown',e=>{
+  const b=e.target.closest('.op');if(!b)return;
+  const ks={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1};if(!(e.key in ks))return;
+  e.preventDefault();
+  const ops=[...b.parentNode.querySelectorAll('.op')];const nx=ops[(ops.indexOf(b)+ks[e.key]+4)%4];
+  nx.focus();nx.click();
+});
+box.addEventListener('input',e=>{
+  const t=e.target;if(t.tagName!=='TEXTAREA')return;
+  if(t.id==='q4')st.q4=t.value;else st.just[+t.id.slice(1)]=t.value;
+  t.classList.remove('erro');contador(t.id,t.value);salvar();renderProg();
+});
+$('btnAvancar').addEventListener('click',()=>{
+  document.querySelectorAll('#questoes .campo').forEach(c=>c.classList.remove('erro'));
+  let alvo=null,msg='';
+  for(let i=0;i<3&&!alvo;i++){
+    if(st.op[i]===null){alvo=$('q'+i).querySelector('.op');msg=`Marque uma alternativa na Questão ${i+1}.`}
+    else if(!ok(st.just[i])){alvo=$('j'+i);alvo.classList.add('erro');msg=`Escreva sua justificativa reflexiva na Questão ${i+1} (mínimo de ${MIN} caracteres).`}
+  }
+  if(!alvo&&!ok(st.q4)){alvo=$('q4');alvo.classList.add('erro');msg=`Responda à Questão 4 (mínimo de ${MIN} caracteres).`}
+  if(alvo){$('aviso1').textContent=msg;alvo.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>alvo.focus({preventScroll:true}),300);return}
+  $('aviso1').textContent='';mostrar(2);
+});
+
+/* ---------- Eventos Etapa 2 ---------- */
+['recorte','meta'].forEach(k=>$(k).addEventListener('input',e=>{st[k]=e.target.value;e.target.classList.remove('erro');salvar();renderProg()}));
+$('fontes').addEventListener('change',()=>{
+  st.fontes=[...document.querySelectorAll('[data-fonte]:checked')].map(c=>FONTES[+c.dataset.fonte]);
+  document.querySelectorAll('#fontes .chk').forEach(l=>l.classList.remove('erro'));salvar();renderProg();
+});
+$('compromisso').addEventListener('change',e=>{st.compromisso=e.target.checked;$('chkComp').classList.remove('erro');salvar();renderProg()});
+$('btnVoltar1').addEventListener('click',()=>mostrar(1));
+$('btnConcluir').addEventListener('click',()=>{
+  let alvo=null,msg='';
+  if(!st.recorte.trim()){alvo=$('recorte');alvo.classList.add('erro');msg='Descreva o recorte temático da trilha.'}
+  else if(!st.meta.trim()){alvo=$('meta');alvo.classList.add('erro');msg='Registre sua meta de tempo e ambiente de foco.'}
+  else if(!st.fontes.length){document.querySelectorAll('#fontes .chk').forEach(l=>l.classList.add('erro'));alvo=document.querySelector('[data-fonte]');msg='Marque pelo menos uma fonte científica prévia.'}
+  else if(!st.compromisso){$('chkComp').classList.add('erro');alvo=$('compromisso');msg='Para concluir, marque o compromisso de integridade intelectual.'}
+  if(alvo){$('aviso2').textContent=msg;alvo.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>alvo.focus({preventScroll:true}),300);return}
+  $('aviso2').textContent='';mostrar(3);
+});
+
+/* ---------- Portfólio ---------- */
+const hoje=()=>new Date().toLocaleDateString('pt-BR');
+const resp=t=>t&&t.trim()?esc(t.trim()):'<em class="text-[#8a8f96]">(não preenchido)</em>';
+function renderRel(){
+  $('dataRel').textContent='Preenchido em '+hoje();
+  const qs=Q.map((q,i)=>{const o=st.op[i];return`
+   <section>
+    <p class="tag">Questão ${i+1} • ${esc(q.tema)}</p>
+    <h3 class="mt-1">${esc(q.p)}</h3>
+    <p class="mt-2"><strong>Alternativa marcada:</strong> ${o===null?'<em class="text-[#8a8f96]">(nenhuma)</em>':`${LETRA[o]}) ${esc(q.ops[o])}`}</p>
+    ${o===null?'':`<p class="mt-2 fb-box ${o===0?'fb-ok':'fb-rev'} !text-[14.5px]"><strong>Feedback reflexivo:</strong> ${esc(q.fb[fbIdx(o)])}</p>`}
+    <p class="mt-3 text-[14px] font-semibold text-petroleo">Justificativa reflexiva</p>
+    <div class="resp mt-1">${resp(st.just[i])}</div>
+   </section>`}).join('');
+  $('relatorio').innerHTML=`
+   <div><h3 class="!text-[17px] border-b-2 border-petroleo pb-1">Etapa 1 — Diagnóstico QAPA Inicial</h3></div>
+   ${qs}
+   <section>
+    <p class="tag">Questão 4 • ${esc(Q4.tema)}</p>
+    <h3 class="mt-1">${esc(Q4.p)}</h3>
+    <div class="resp mt-2">${resp(st.q4)}</div>
+   </section>
+   <div class="pt-2"><h3 class="!text-[17px] border-b-2 border-salvia pb-1">Etapa 2 — Meu Plano de atividade (AAR + Letramento Científico)</h3></div>
+   <section><h3>1. Recorte temático da trilha</h3><div class="resp mt-1">${resp(st.recorte)}</div></section>
+   <section><h3>2. Meta de tempo e foco (AAR)</h3><div class="resp mt-1">${resp(st.meta)}</div></section>
+   <section><h3>3. Fontes científicas prévias (Letramento Científico)</h3>
+    <ul class="mt-2 space-y-1">${FONTES.map(f=>{const m=st.fontes.includes(f);return`<li class="${m?'text-[#1f3d36] font-medium':'text-[#9a9fa6]'}">${m?'☑':'☐'} ${esc(f)}</li>`}).join('')}</ul></section>
+   <section><h3>4. Compromisso de integridade</h3>
+    <p class="mt-2 fb-box ${st.compromisso?'fb-ok':'fb-rev'} !text-[14.5px]">${st.compromisso?'☑':'☐'} ${esc(COMP)}</p></section>`;
+}
+function textoRegistro(){
+  let t=`RADAR DE AUTONOMIA — PORTFÓLIO DIAGNÓSTICO INICIAL\nQAPA Inicial + Plano de atividade (Capítulo 3 — Página 21)\nData: ${hoje()}\n\n== ETAPA 1 — DIAGNÓSTICO QAPA INICIAL ==\n\n`;
+  Q.forEach((q,i)=>{const o=st.op[i];
+    t+=`${i+1}. ${q.tema}\n${q.p}\nAlternativa marcada: ${o===null?'(nenhuma)':LETRA[o]+') '+q.ops[o]}\n`;
+    if(o!==null)t+=`Feedback reflexivo: ${q.fb[fbIdx(o)]}\n`;
+    t+=`Justificativa reflexiva: ${st.just[i].trim()||'(não preenchido)'}\n\n`});
+  t+=`4. ${Q4.tema}\n${Q4.p}\nResposta: ${st.q4.trim()||'(não preenchido)'}\n\n== ETAPA 2 — MEU PLANO DE ATIVIDADE (AAR + LETRAMENTO CIENTÍFICO) ==\n\n`;
+  t+=`1. Recorte temático da trilha: ${st.recorte.trim()||'(não preenchido)'}\n2. Meta de tempo e foco (AAR): ${st.meta.trim()||'(não preenchido)'}\n3. Fontes científicas prévias (Letramento Científico):\n${FONTES.map(f=>`   [${st.fontes.includes(f)?'x':' '}] ${f}`).join('\n')}\n4. Compromisso de integridade: [${st.compromisso?'x':' '}] ${COMP}\n`;
+  return t;
+}
+const aviso=(m,bom)=>{const a=$('aviso3');a.textContent=m;a.style.color=bom?'#4A7C6F':'#C85A32';clearTimeout(aviso.t);aviso.t=setTimeout(()=>a.textContent='',5000)};
+$('btnCopiar').addEventListener('click',async()=>{
+  const t=textoRegistro();
+  try{await navigator.clipboard.writeText(t);aviso('✓ Registro copiado. Cole onde quiser guardar.',true)}
+  catch(e){
+    const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    let c=false;try{c=document.execCommand('copy')}catch(_){}ta.remove();
+    aviso(c?'✓ Registro copiado. Cole onde quiser guardar.':'Não foi possível copiar automaticamente neste navegador.',c);
+  }
+});
+window.addEventListener('beforeprint',renderRel);
+$('btnImprimir').addEventListener('click',()=>{renderRel();try{window.print()}catch(e){}aviso('Se a janela de impressão não abrir, use o menu do navegador (Ctrl+P) e escolha "Salvar como PDF".',true)});
+$('btnEditar').addEventListener('click',()=>mostrar(1));
+$('btnLimpar').addEventListener('click',()=>{
+  st=vazio();salvar();
+  document.querySelectorAll('textarea').forEach(t=>t.value='');
+  document.querySelectorAll('input[type=checkbox]').forEach(c=>c.checked=false);
+  renderQ();mostrar(1);
+});
+
+renderQ();mostrar(st.etapa,false);
+}
+</script>
+</body>
+</html>
