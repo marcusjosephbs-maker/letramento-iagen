@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprendizagem Autorregulada na Prática</title>
+<meta name="description" content="Guia Interativo das Fases da Aprendizagem Autorregulada: perguntas-guia baseadas no ciclo de Barry Zimmerman para usar a IAGen na escrita acadêmica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+if(window.tailwind)tailwind.config={theme:{extend:{colors:{papel:'#FAF9F6',petroleo:'#16324F',terracota:'#C85A32',salvia:'#4A7C6F'},fontFamily:{titulo:['Montserrat','system-ui','sans-serif'],texto:['Inter','system-ui','sans-serif']}}}}
+</script>
+<style>
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light}
+body{margin:0;background:#FAF9F6;color:#1f2a36;font-family:Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;text-wrap:balance}
+.fase{background:#fff;border:1px solid #ece8df;border-left:6px solid var(--cor);border-radius:16px;box-shadow:0 1px 2px rgba(22,50,79,.06);overflow:hidden}
+.fase-btn{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:20px 22px;cursor:pointer;background:transparent;border:0;min-height:44px;transition:background .15s}
+.fase-btn:hover{background:#f7f5f0}
+.fase-btn:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #C85A32;outline-offset:2px}
+.num{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 18px Montserrat,sans-serif;background:var(--cor)}
+.seta{flex:none;width:28px;height:28px;color:var(--cor);transition:transform .35s ease}
+.fase.aberta .seta{transform:rotate(180deg)}
+.painel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.fase.aberta .painel{grid-template-rows:1fr}
+.painel>.interno{overflow:hidden}
+.pergunta textarea{width:100%;min-height:84px;resize:vertical;padding:12px 14px;border:1.5px solid #dcd8cf;border-radius:12px;font:15px/1.5 Inter,system-ui,sans-serif;background:#FAF9F6;color:#1f2a36;transition:border-color .15s}
+.pergunta textarea:focus{border-color:var(--cor);background:#fff}
+.dica{display:flex;gap:10px;align-items:flex-start;border-radius:999px;padding:12px 18px;background:var(--claro);color:#1f2a36;font-size:15px;line-height:1.5}
+@media (max-width:640px){.dica{border-radius:16px}}
+.btn{min-height:44px;padding:10px 22px;border-radius:999px;font-weight:600;font-family:Montserrat,system-ui,sans-serif;font-size:15px;transition:background .15s}
+.salvo{opacity:0;transition:opacity .3s}
+.salvo.on{opacity:1}
+.so-print{display:none}
+.hidden,.resposta-print{display:none}
+ol{list-style:none;margin:0;padding:0}
+@media (prefers-reduced-motion:reduce){.painel,.seta{transition:none!important}}
+@media print{
+  .no-print{display:none!important}
+  .so-print{display:block}
+  body{background:#fff}
+  header{background:#fff!important;color:#16324F!important;border-bottom:2px solid #16324F}
+  header p{color:#333!important}
+  .fase{box-shadow:none;break-inside:auto;border-color:#ccc;border-left-color:var(--cor)}
+  .painel{grid-template-rows:1fr!important;transition:none}
+  .painel>.interno{overflow:visible}
+  .seta{display:none}
+  .pergunta{break-inside:avoid}
+  .pergunta textarea{display:none}
+  .pergunta .resposta-print{display:block;white-space:pre-wrap;border:1px solid #ccc;border-radius:8px;padding:10px 12px;min-height:60px;font-size:14px}
+  .dica{border:1px solid #ccc;border-radius:12px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{margin:16mm}
+}
+</style>
+</head>
+<body class="min-h-screen">
+<header class="bg-petroleo text-white">
+  <div class="max-w-3xl mx-auto px-5 pt-9 pb-8">
+    <p class="text-[13px] font-semibold tracking-wide uppercase text-[#f0b49c] font-titulo">Guia Interativo das Fases da Aprendizagem Autorregulada</p>
+    <h1 class="mt-2 text-[28px] sm:text-[36px] font-extrabold leading-tight">Aprendizagem Autorregulada na Prática</h1>
+    <p class="mt-2 text-[15px] text-white/80">Perguntas-guia baseadas no ciclo de Barry Zimmerman • Capítulo 1 (Subcapítulo 1.2)</p>
+    <p class="mt-5 text-[15px] leading-relaxed text-white/90 no-print">Clique em cada fase abaixo para expandir as perguntas orientadoras e registrar seu planejamento.</p>
+  </div>
+</header>
+
+<main class="max-w-3xl mx-auto px-5 py-8">
+  <p class="so-print mb-6 text-[14px] text-[#56606b]">Data: <span id="dataPrint"></span></p>
+  <div id="fases" class="grid gap-5"></div>
+
+  <section class="no-print mt-10 bg-white rounded-2xl border border-[#ece8df] p-6 sm:p-7">
+    <h2 class="text-petroleo text-[19px] font-bold">Guarde suas reflexões</h2>
+    <p class="mt-2 text-[15px] leading-relaxed text-[#56606b]">Suas anotações são salvas automaticamente neste navegador. Copie-as para entregar na disciplina ou salve um PDF com todas as fases abertas.</p>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <button id="btnCopiar" class="btn bg-petroleo text-white hover:bg-[#0f2439]">Copiar Minhas Anotações</button>
+      <button id="btnImprimir" class="btn bg-terracota text-white hover:bg-[#a9481f]">Imprimir / Salvar em PDF</button>
+      <button id="btnLimpar" class="btn text-[#56606b] underline underline-offset-2">Apagar anotações</button>
+    </div>
+    <p id="aviso" class="mt-3 text-[14px] min-h-[1.5em]" role="status" aria-live="polite"></p>
+    <textarea id="copiaManual" class="hidden w-full h-56 p-3 border rounded-lg text-[13px] font-mono" readonly aria-label="Texto das anotações para copiar"></textarea>
+  </section>
+</main>
+
+<footer class="max-w-3xl mx-auto px-5 pb-10 text-[13px] text-[#6b7480]">
+  Atividade reflexiva do e-book. As anotações ficam salvas apenas neste navegador.
+</footer>
+
+<script>
+{
+const FASES=[
+ {n:1,titulo:"Planejamento (ou Antecipação)",quando:"Antes de abrir a IAGen",sub:"3 perguntas-guia de Planejamento antes de usar a IAGen",cor:"#16324F",claro:"#e8eef4",
+  perguntas:[
+   ["Clareza de objetivo e intenção do comando","O que exatamente este trabalho acadêmico exige de mim (gênero textual, tema central, critérios de avaliação) e eu já sei como formular um bom prompt para traduzir essas exigências à ferramenta sem pedir respostas prontas?"],
+   ["Ativação do repertório","O que eu já sei sobre esse assunto a partir das aulas e dos textos científicos lidos, e o que ainda preciso pesquisar em fontes confiáveis antes de abrir o chat?"],
+   ["Gestão de tempo, foco e autoeficácia","Quanto tempo real eu reservei para ler, rascunhar e conferir as respostas da máquina, e o quanto confio na minha própria capacidade de conduzir essa tarefa com motivação, sem ceder à pressa ou à insegurança?"]],
+  dica:"Antes do primeiro prompt, escreva à mão, em uma frase, o objetivo do trabalho e três ideias suas sobre o tema. Elas serão sua bússola durante a conversa com a IAGen."},
+ {n:2,titulo:"Controle do Desempenho",quando:"Durante a interação com a IAGen",sub:"3 perguntas-guia de Controle durante a interação",cor:"#C85A32",claro:"#f8ebe5",
+  perguntas:[
+   ["Aderência ao objetivo","A resposta que a IAGen acabou de gerar realmente responde ao que eu pedi ou ela fugiu do recorte e entregou um texto genérico?"],
+   ["Vigilância epistêmica","Eu já conferi se os conceitos, dados e referências citados nesta resposta realmente existem em repositórios científicos confiáveis?"],
+   ["Análise crítica do prompt e ajuste de rota","Se a resposta veio superficial ou imprecisa, o que na formulação do meu prompt precisa ser criticado e reescrito agora para tornar a instrução mais eficaz e corrigir o rumo da conversa?"]],
+  dica:"A cada resposta, faça uma pausa de checagem: marque cada citação ou dado e só siga adiante depois de localizá-lo no Google Acadêmico, na SciELO ou no material da disciplina."},
+ {n:3,titulo:"Autorreflexão",quando:"Após a escrita do texto",sub:"3 perguntas-guia de Autorreflexão após a escrita",cor:"#4A7C6F",claro:"#e7f0ec",
+  perguntas:[
+   ["Preservação da autoria","Ao comparar o texto final com o meu rascunho inicial, as ideias centrais e o posicionamento argumentativo continuam sendo meus?"],
+   ["Avaliação do processo e marca autoral no prompt","Em qual momento da interação eu mantive o controle crítico (ou quase caí na tentação de copiar e colar), e os prompts que elaborei já carregam escolhas e critérios próprios que ajudam a construir a minha voz autoral?"],
+   ["Transferência para o futuro","O que funcionou bem na forma como eu estruturei meus comandos hoje e o que vou fazer diferente no próximo trabalho acadêmico?"]],
+  dica:"Guarde seus melhores prompts em um caderno de comandos, com uma nota sobre o que funcionou. Esse registro acelera e qualifica o planejamento do próximo trabalho."}
+];
+const KEY="fases-aar-v1";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={notas:{},abertas:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object'){st.notas=s.notas||{};st.abertas=Array.isArray(s.abertas)?s.abertas:[]}}catch(e){}
+const salvar=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const seta='<svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+
+$('fases').innerHTML=FASES.map(f=>{
+  const aberta=st.abertas.includes(f.n);
+  return `<section id="fase${f.n}" class="fase${aberta?' aberta':''}" style="--cor:${f.cor};--claro:${f.claro};scroll-margin-top:16px" data-n="${f.n}">
+    <h2 class="m-0">
+      <button type="button" class="fase-btn" id="btn-${f.n}" aria-expanded="${aberta}" aria-controls="painel-${f.n}">
+        <span class="num" aria-hidden="true">${f.n}</span>
+        <span class="flex-1">
+          <span class="block font-titulo font-bold text-[18px] sm:text-[20px] leading-snug" style="color:${f.cor}">${f.n}. ${esc(f.titulo)} <span class="font-semibold text-[#56606b]">— ${esc(f.quando)}</span></span>
+          <span class="block mt-1 font-texto font-normal text-[14px] text-[#6b7480] no-print">▸ Clique para abrir: ${esc(f.sub)}</span>
+        </span>
+        ${seta}
+      </button>
+    </h2>
+    <div class="painel" id="painel-${f.n}" role="region" aria-labelledby="btn-${f.n}">
+      <div class="interno" ${aberta?'':'inert'}>
+        <div class="px-5 sm:px-7 pb-7 pt-1">
+          <ol class="grid gap-6">
+            ${f.perguntas.map((p,i)=>{const id=`f${f.n}q${i+1}`;const v=st.notas[id]||'';return `<li class="pergunta">
+              <p class="font-titulo font-semibold text-[13px] uppercase tracking-wide" style="color:${f.cor}">Pergunta ${i+1} • ${esc(p[0])}</p>
+              <label for="${id}" class="block mt-1.5 text-[16px] leading-relaxed text-[#1f2a36]">${esc(p[1])}</label>
+              <textarea id="${id}" class="mt-3" placeholder="Anote aqui sua reflexão (opcional)">${esc(v)}</textarea>
+              <div class="resposta-print hidden">${v?esc(v):'&nbsp;'}</div>
+              <p class="salvo text-[12px] mt-1 text-salvia no-print" id="s-${id}" aria-hidden="true">✓ Salvo automaticamente</p>
+            </li>`}).join('')}
+          </ol>
+          <p class="dica mt-7"><span aria-hidden="true">💡</span><span><strong class="font-titulo" style="color:${f.cor}">Dica prática:</strong> ${esc(f.dica)}</span></p>
+        </div>
+      </div>
+    </div>
+  </section>`}).join('');
+
+document.querySelectorAll('.fase').forEach(sec=>{
+  const n=+sec.dataset.n,btn=sec.querySelector('.fase-btn'),interno=sec.querySelector('.interno');
+  btn.addEventListener('click',()=>{
+    const abrir=!sec.classList.contains('aberta');
+    sec.classList.toggle('aberta',abrir);
+    btn.setAttribute('aria-expanded',abrir);
+    if(abrir)interno.removeAttribute('inert');else interno.setAttribute('inert','');
+    st.abertas=abrir?[...new Set([...st.abertas,n])]:st.abertas.filter(x=>x!==n);
+    salvar();
+  });
+});
+
+const timers={};
+document.querySelectorAll('.pergunta textarea').forEach(ta=>{
+  ta.addEventListener('input',()=>{
+    st.notas[ta.id]=ta.value;salvar();
+    ta.parentElement.querySelector('.resposta-print').textContent=ta.value||' ';
+    const s=$('s-'+ta.id);s.classList.add('on');clearTimeout(timers[ta.id]);timers[ta.id]=setTimeout(()=>s.classList.remove('on'),1500);
+  });
+});
+
+const aviso=(t,ok)=>{$('aviso').textContent=t;$('aviso').style.color=ok?'#3b6559':'#a9481f'};
+
+function textoAnotacoes(){
+  const L=["APRENDIZAGEM AUTORREGULADA NA PRÁTICA","Perguntas-guia baseadas no ciclo de Barry Zimmerman • Capítulo 1 (Subcapítulo 1.2)",`Data: ${new Date().toLocaleDateString('pt-BR')}`,""];
+  FASES.forEach(f=>{
+    L.push(`FASE ${f.n}. ${f.titulo.toUpperCase()} — ${f.quando}`,"");
+    f.perguntas.forEach((p,i)=>{const v=(st.notas[`f${f.n}q${i+1}`]||'').trim();L.push(`${i+1}. ${p[0]}: ${p[1]}`,`Minha reflexão: ${v||"(sem anotação)"}`,"")});
+  });
+  return L.join("\n");
+}
+
+$('btnCopiar').addEventListener('click',async()=>{
+  const txt=textoAnotacoes();
+  try{await navigator.clipboard.writeText(txt);aviso("Anotações copiadas! Cole no ambiente de entrega da disciplina.",true)}
+  catch(e){
+    const ta=$('copiaManual');ta.value=txt;ta.classList.remove('hidden');ta.focus();ta.select();
+    let ok=false;try{ok=document.execCommand('copy')}catch(_){}
+    aviso(ok?"Anotações copiadas! Cole no ambiente de entrega da disciplina.":"Não foi possível copiar automaticamente. Selecione o texto abaixo e copie (Ctrl+C).",ok);
+  }
+});
+
+$('btnImprimir').addEventListener('click',()=>{
+  try{window.print()}catch(e){}
+  aviso("Se a janela de impressão não abrir, use o menu do navegador (Ctrl+P) e escolha \"Salvar como PDF\".",true);
+});
+
+$('btnLimpar').addEventListener('click',()=>{
+  if($('btnLimpar').dataset.confirma!=="1"){
+    $('btnLimpar').dataset.confirma="1";$('btnLimpar').textContent="Clique de novo para confirmar";
+    setTimeout(()=>{$('btnLimpar').dataset.confirma="";$('btnLimpar').textContent="Apagar anotações"},4000);return;
+  }
+  st.notas={};salvar();
+  document.querySelectorAll('.pergunta textarea').forEach(ta=>{ta.value='';ta.parentElement.querySelector('.resposta-print').innerHTML='&nbsp;'});
+  $('btnLimpar').dataset.confirma="";$('btnLimpar').textContent="Apagar anotações";
+  aviso("Anotações apagadas.",true);
+});
+
+$('dataPrint').textContent=new Date().toLocaleDateString('pt-BR');
+window.addEventListener('beforeprint',()=>document.querySelectorAll('.interno').forEach(i=>i.removeAttribute('inert')));
+window.addEventListener('afterprint',()=>document.querySelectorAll('.fase:not(.aberta) .interno').forEach(i=>i.setAttribute('inert','')));
+
+// Link direto por fase (QR codes do e-book): #fase1, #fase2, #fase3
+function abrirPorHash(){
+  const m=/^#fase([1-3])$/.exec(location.hash);if(!m)return;
+  const sec=$('fase'+m[1]);if(!sec)return;
+  if(!sec.classList.contains('aberta'))sec.querySelector('.fase-btn').click();
+  setTimeout(()=>{sec.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});sec.querySelector('.fase-btn').focus({preventScroll:true})},60);
+}
+abrirPorHash();
+window.addEventListener('hashchange',abrirPorHash);
+}
+</script>
+</body>
+</html>
