@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pausa para Autorreflexão • Checklist de Prontidão</title>
+<meta name="claude:search" content="Checklist de prontidão do Capítulo 2 do e-book: quatro perguntas de autoavaliação (Letramento Científico, Aprendizagem Autorregulada, Método CLEAR, Modelos 1 e 2) com respostas Sim, Parcialmente ou Ainda não, feedback imediato por item e diagnóstico geral de prontidão para a Trilha Prática do Capítulo 3. Salva no navegador, copia o diagnóstico e imprime em PDF. Visual editorial off-white com azul-petróleo, terracota e verde-sálvia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{papel:'#FAF9F6',petroleo:'#16324F',terracota:'#C85A32',salvia:'#4A7C6F'},fontFamily:{titulo:['Montserrat','system-ui','sans-serif'],texto:['Inter','system-ui','sans-serif']}}}}
+</script>
+<style>
+/* VOICE: calmo, formativo — uma pausa honesta antes da prática, sem nota.
+   IDEA: uma ficha de autoavaliação impressa na página 18 do e-book.
+   COLOUR and TYPE: papel #FAF9F6, petróleo #16324F, terracota #C85A32, sálvia #4A7C6F; Montserrat + Inter.
+   LAYOUT: uma coluna de até 760px; quatro cartões numerados e um cartão-síntese ao final. */
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light}
+body{margin:0;background:#FAF9F6;color:#1f2a36;font-family:Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;text-wrap:balance}
+.cartao{background:#fff;border:1px solid #ece8df;border-radius:18px;box-shadow:0 1px 2px rgba(22,50,79,.05)}
+.num{flex:none;width:36px;height:36px;border-radius:50%;background:#16324F;color:#fff;display:grid;place-items:center;font:700 15px Montserrat,sans-serif}
+.cartao.ok .num{background:#4A7C6F}
+.cartao.rev .num{background:#C85A32}
+.tag{font:600 12px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#C85A32}
+.op{flex:1 1 0;min-height:46px;padding:10px 14px;border:1.5px solid #dcd8cf;border-radius:999px;background:#fff;font:600 15px Montserrat,system-ui,sans-serif;color:#16324F;cursor:pointer;transition:border-color .15s,background .15s,color .15s,box-shadow .15s;white-space:nowrap}
+.op:hover{border-color:#16324F}
+.op:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #C85A32;outline-offset:2px}
+.op[aria-checked="true"][data-v="sim"]{background:#4A7C6F;border-color:#4A7C6F;color:#fff}
+.op[aria-checked="true"][data-v="parcial"]{background:#d9893f;border-color:#d9893f;color:#fff}
+.op[aria-checked="true"][data-v="nao"]{background:#C85A32;border-color:#C85A32;color:#fff}
+.fb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease,opacity .4s ease,margin .4s ease;opacity:0;margin-top:0}
+.fb.on{grid-template-rows:1fr;opacity:1;margin-top:18px}
+.fb>div{overflow:hidden}
+.fb-box{border-radius:14px;padding:14px 16px;border-left:4px solid;line-height:1.6;font-size:15.5px}
+.fb-sim{background:#eaf2ef;border-color:#4A7C6F;color:#1f3d36}
+.fb-rev{background:#fbefe5;border-color:#C85A32;color:#5a2a17}
+.fade{animation:entra .45s ease both}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}.fb,.bar{transition:none!important}}
+.btn{min-height:44px;padding:10px 20px;border-radius:999px;font-weight:600;font-family:Montserrat,system-ui,sans-serif;font-size:15px;transition:background .15s,opacity .15s}
+.so-print{display:none}
+@media print{
+  .no-print{display:none!important}
+  .so-print{display:block!important}
+  body{background:#fff;font-size:12pt}
+  header{background:#fff!important;color:#16324F!important;border-bottom:2px solid #16324F}
+  header *{color:#16324F!important}
+  .cartao{box-shadow:none!important;border:1px solid #ccc!important;break-inside:avoid}
+  .fb{grid-template-rows:1fr!important;opacity:1!important;margin-top:12px!important;transition:none}
+  .op{display:none}
+  .op[aria-checked="true"]{display:inline-block;flex:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{margin:16mm}
+}
+</style>
+</head>
+<body class="min-h-screen">
+<header class="bg-petroleo text-white">
+  <div class="max-w-3xl mx-auto px-5 pt-8 pb-7">
+    <p class="tag !text-[#f0b49c]">Capítulo 2 • Página 18</p>
+    <h1 class="mt-2 text-[28px] sm:text-[36px] font-extrabold leading-tight">Pausa para Autorreflexão</h1>
+    <p class="mt-2 text-[15px] text-white/85">Checklist de Prontidão para a Trilha Prática • Capítulo 2 (Página 18)</p>
+    <p class="mt-4 text-[15.5px] leading-relaxed text-white/95">Avalie seu domínio atual antes de avançar para as cinco missões do Capítulo 3.</p>
+    <div class="mt-6 no-print" aria-live="polite">
+      <div class="flex justify-between text-[13px] font-medium text-white/85 mb-2"><span id="progTxt">0 de 4 respondidas</span></div>
+      <div class="h-2.5 rounded-full bg-white/15 overflow-hidden"><div id="progFill" class="bar h-full bg-terracota rounded-full transition-all duration-500" style="width:0%"></div></div>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-3xl mx-auto px-5 py-8">
+  <div class="cartao p-6 sm:p-7">
+    <p class="leading-relaxed"><strong class="text-petroleo">Objetivo:</strong> Verificar sua compreensão sobre os fundamentos dos Capítulos 1 e 2 antes de iniciar a Trilha Prática do Capítulo 3. Responda com sinceridade marcando <strong>Sim</strong>, <strong>Parcialmente</strong> ou <strong>Ainda não</strong> em cada item.</p>
+    <p class="so-print mt-2 text-[13px] text-[#6b7480]" id="dataImpressao"></p>
+  </div>
+
+  <div id="perguntas" class="mt-6 space-y-5"></div>
+
+  <section id="diagnostico" class="mt-8 hidden" aria-live="polite"></section>
+
+  <div class="no-print mt-8 cartao p-6 sm:p-7">
+    <h2 class="text-petroleo text-[18px] font-bold">Guardar meu diagnóstico</h2>
+    <p class="mt-1 text-[14.5px] text-[#4b5562]">Suas respostas ficam salvas automaticamente neste navegador.</p>
+    <div class="mt-4 flex flex-wrap gap-3">
+      <button type="button" id="btnCopiar" class="btn bg-petroleo text-white hover:bg-[#0f2439] disabled:opacity-40 disabled:cursor-not-allowed">Copiar Meu Diagnóstico</button>
+      <button type="button" id="btnImprimir" class="btn bg-white text-petroleo border-[1.5px] border-petroleo hover:bg-[#eef2f6]">Imprimir / Salvar em PDF</button>
+      <button type="button" id="btnLimpar" class="btn text-terracota underline underline-offset-2 px-2">Recomeçar</button>
+    </div>
+    <p id="aviso" class="mt-3 text-[14px] min-h-[1.25rem]" role="status"></p>
+  </div>
+</main>
+
+<footer class="max-w-3xl mx-auto px-5 pb-10 text-[13px] text-[#6b7480] no-print">
+  Pausa para autorreflexão do e-book. As respostas ficam salvas apenas neste navegador.
+</footer>
+
+<script>
+{
+const KEY='checklist-prontidao-cap2';
+const ROTULO={sim:'Sim',parcial:'Parcialmente',nao:'Ainda não'};
+const ITENS=[
+ {tema:'Letramento Científico',p:'Consigo explicar, com minhas próprias palavras, o que é Letramento Científico e por que ele me protege da aparência de verdade da IAGen?',
+  sim:'Ótimo! Você já reconhece que fluência textual não é sinônimo de rigor científico. Leve esse olhar investigativo para o Teste da Desconfiança (Missão 3).',
+  rev:'Sem problemas! Antes de seguir para a trilha prática, vale reler rapidamente o Subcapítulo 1.1 (páginas 7–8), observando a diferença entre um texto bem escrito pela máquina e uma afirmação sustentada por evidências.'},
+ {tema:'Aprendizagem Autorregulada',p:'Consigo identificar as três fases da Aprendizagem Autorregulada (Planejamento, Controle do desempenho e Autorreflexão) na minha rotina de estudo?',
+  sim:'Excelente! Identificar o ciclo de Planejamento, Controle do desempenho e Autorreflexão na própria rotina é o primeiro passo para manter o controle cognitivo sobre a ferramenta.',
+  rev:'Dica de rota: volte ao Subcapítulo 1.2 (página 9) e revise as 3 perguntas-guia de cada fase. Elas funcionam como uma bússola prática antes, durante e depois do uso da IAGen.'},
+ {tema:'Método CLEAR',p:'Entendi o significado dos cinco princípios do Método CLEAR e sei como aplicá-los para construir um prompt?',
+  sim:'Perfeito! Com os cinco princípios claros (Conciso, Lógico, Explícito, Adaptativo e Reflexivo), você já tem a estrutura necessária para formular comandos intencionais.',
+  rev:'Recomendação: consulte o quadro-síntese do Método CLEAR no Subcapítulo 2.2 (páginas 12–13). Você não precisa decorar as siglas — mantenha o quadro aberto ao lado enquanto realiza a Missão 4.'},
+ {tema:'Modelos de Interação (1 e 2)',p:'Sei diferenciar o Modelo 1 (avaliação e refinamento) do Modelo 2 (tutoria socrática) e reconhecer em qual momento da escrita usar cada um?',
+  sim:'Muito bem! Saber escolher entre refinar um rascunho próprio (Modelo 1) ou testar seu raciocínio com perguntas (Modelo 2) evita o uso improvisado da IAGen.',
+  rev:'Antes de iniciar a Missão 4, dê uma olhada rápida nos Subcapítulos 2.4 e 2.5 (páginas 14–18): lembre-se de que o Modelo 1 parte de um rascunho seu, enquanto o Modelo 2 conduz você por perguntas sem dar respostas prontas.'}
+];
+const PERFIS={
+ consolidada:{titulo:'Prontidão Consolidada',cor:'#4A7C6F',fundo:'#eaf2ef',icone:'✓',
+  texto:'Você reúne os fundamentos conceituais e metodológicos necessários para iniciar o Capítulo 3. Avance para a Trilha Prática e coloque essas estratégias à prova nas cinco missões.'},
+ construcao:{titulo:'Prontidão em Construção',cor:'#16324F',fundo:'#eef2f6',icone:'◐',
+  texto:'Você já compreendeu a lógica central do guia, mas alguns conceitos ficarão mais claros na prática. Siga para a Trilha Prática mantendo os quadros-resumo dos Capítulos 1 e 2 como apoio de consulta.'},
+ revisao:{titulo:'Recomenda-se Revisão Prévia',cor:'#C85A32',fundo:'#fbefe5',icone:'↺',
+  texto:'Antes de mergulhar nas missões práticas, vale fazer uma leitura pausada dos Capítulos 1 e 2. Reservar alguns minutos para revisar os conceitos agora tornará sua experiência na trilha muito mais segura e autônoma.'}
+};
+
+const $=id=>document.getElementById(id);
+let resp=[null,null,null,null];
+try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s)&&s.length===4)resp=s.map(v=>ROTULO[v]?v:null)}catch(e){}
+const salvar=()=>{try{localStorage.setItem(KEY,JSON.stringify(resp))}catch(e){}};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// Precedência: (1) 2+ "Ainda não" → Revisão Prévia; (2) 3-4 "Sim" → Consolidada;
+// (3) demais casos (maioria "Parcialmente", empate Sim/Parcialmente e combinações mistas) → Em Construção.
+function perfil(){
+  const c={sim:0,parcial:0,nao:0};resp.forEach(v=>c[v]++);
+  if(c.nao>=2)return'revisao';
+  if(c.sim>=3)return'consolidada';
+  return'construcao';
+}
+
+const box=$('perguntas');
+box.innerHTML=ITENS.map((it,i)=>`
+ <article class="cartao p-5 sm:p-7" id="q${i}">
+  <div class="flex gap-4 items-start">
+   <span class="num" aria-hidden="true">${i+1}</span>
+   <div class="flex-1">
+    <p class="tag">${esc(it.tema)}</p>
+    <h2 class="mt-1 text-petroleo text-[17px] sm:text-[18.5px] font-bold leading-snug" id="p${i}">${esc(it.p)}</h2>
+   </div>
+  </div>
+  <div class="mt-5 flex flex-wrap gap-2.5" role="radiogroup" aria-labelledby="p${i}">
+   ${['sim','parcial','nao'].map(v=>`<button type="button" class="op" role="radio" aria-checked="false" data-q="${i}" data-v="${v}">${ROTULO[v]}</button>`).join('')}
+  </div>
+  <div class="fb" id="fb${i}" aria-live="polite"><div><div class="fb-box" id="fbt${i}"></div></div></div>
+ </article>`).join('');
+
+function render(){
+  ITENS.forEach((it,i)=>{
+    const v=resp[i],card=$('q'+i);
+    card.querySelectorAll('.op').forEach(b=>{const on=b.dataset.v===v;b.setAttribute('aria-checked',on);b.tabIndex=(on||(!v&&b.dataset.v==='sim'))?0:-1});
+    card.classList.toggle('ok',v==='sim');card.classList.toggle('rev',v==='parcial'||v==='nao');
+    const fb=$('fb'+i),t=$('fbt'+i);
+    if(v){t.className='fb-box '+(v==='sim'?'fb-sim':'fb-rev');t.textContent=v==='sim'?it.sim:it.rev;fb.classList.add('on')}
+    else fb.classList.remove('on');
+  });
+  const n=resp.filter(Boolean).length;
+  $('progTxt').textContent=n===4?'4 de 4 respondidas • diagnóstico pronto':`${n} de 4 respondidas`;
+  $('progFill').style.width=(n*25)+'%';
+  $('progFill').classList.toggle('bg-salvia',n===4);$('progFill').classList.toggle('bg-terracota',n!==4);
+  $('btnCopiar').disabled=n<4;
+  const d=$('diagnostico');
+  if(n<4){d.classList.add('hidden');d.dataset.p='';return}
+  const k=perfil();
+  if(d.dataset.p===k)return;
+  const P=PERFIS[k];d.dataset.p=k;
+  d.innerHTML=`<div class="cartao fade p-6 sm:p-8" style="border-top:6px solid ${P.cor}">
+    <p class="tag" style="color:${P.cor}">Diagnóstico Geral de Prontidão</p>
+    <div class="mt-3 flex gap-4 items-center">
+      <span class="flex-none w-12 h-12 rounded-full grid place-items-center text-white text-[22px] font-bold" style="background:${P.cor}" aria-hidden="true">${P.icone}</span>
+      <h2 class="text-[23px] sm:text-[26px] font-extrabold leading-tight" style="color:${P.cor}">${P.titulo}</h2>
+    </div>
+    <p class="mt-4 leading-relaxed text-[16px] rounded-xl p-4" style="background:${P.fundo}">${P.texto}</p>
+  </div>`;
+  d.classList.remove('hidden');
+}
+
+box.addEventListener('click',e=>{
+  const b=e.target.closest('.op');if(!b)return;
+  const primeira=resp.filter(Boolean).length<4;
+  resp[+b.dataset.q]=b.dataset.v;salvar();render();
+  if(primeira&&resp.every(Boolean))setTimeout(()=>$('diagnostico').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'}),350);
+});
+box.addEventListener('keydown',e=>{
+  const b=e.target.closest('.op');if(!b)return;
+  const ks={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1};if(!(e.key in ks))return;
+  e.preventDefault();
+  const ops=[...b.parentNode.querySelectorAll('.op')];const nx=ops[(ops.indexOf(b)+ks[e.key]+3)%3];
+  nx.focus();nx.click();
+});
+
+const aviso=(m,ok)=>{const a=$('aviso');a.textContent=m;a.style.color=ok?'#4A7C6F':'#C85A32';clearTimeout(aviso.t);aviso.t=setTimeout(()=>a.textContent='',5000)};
+
+function textoDiagnostico(){
+  const P=PERFIS[perfil()];
+  const data=new Date().toLocaleDateString('pt-BR');
+  let t=`PAUSA PARA AUTORREFLEXÃO — CHECKLIST DE PRONTIDÃO (CAPÍTULO 2)\nData: ${data}\n\n`;
+  ITENS.forEach((it,i)=>{const v=resp[i];t+=`${i+1}. ${it.tema}: ${it.p}\nMinha resposta: ${ROTULO[v]}\nOrientação: ${v==='sim'?it.sim:it.rev}\n\n`});
+  t+=`DIAGNÓSTICO GERAL: ${P.titulo}\n${P.texto}\n`;
+  return t;
+}
+
+$('btnCopiar').addEventListener('click',async()=>{
+  if(!resp.every(Boolean)){aviso('Responda às 4 perguntas para gerar o diagnóstico.');return}
+  const t=textoDiagnostico();
+  try{await navigator.clipboard.writeText(t);aviso('✓ Diagnóstico copiado. Cole onde quiser guardar.',true)}
+  catch(e){
+    const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();
+    aviso(ok?'✓ Diagnóstico copiado. Cole onde quiser guardar.':'Não foi possível copiar automaticamente neste navegador.',ok);
+  }
+});
+const marcarData=()=>{$('dataImpressao').textContent='Preenchido em '+new Date().toLocaleDateString('pt-BR')};
+window.addEventListener('beforeprint',marcarData);
+$('btnImprimir').addEventListener('click',()=>{marcarData();try{window.print()}catch(e){}aviso('Se a janela de impressão não abrir, use o menu do navegador (Ctrl+P) e escolha "Salvar como PDF".',true)});
+$('btnLimpar').addEventListener('click',()=>{resp=[null,null,null,null];salvar();render();window.scrollTo({top:0,behavior:'smooth'});aviso('Respostas apagadas. Você pode responder novamente.',true)});
+
+render();
+}
+</script>
+</body>
+</html>
