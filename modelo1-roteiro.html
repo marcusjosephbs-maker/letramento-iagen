@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo 1 — Avaliação e Refinamento | Roteiro de Interação Autorregulada</title>
+<meta name="description" content="Microaplicação do e-book: Modelo 1 (prompt de avaliação e refinamento) com Roteiro de Interação Autorregulada em 5 etapas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+if(window.tailwind)tailwind.config={theme:{extend:{colors:{papel:'#FAF9F6',petroleo:'#16324F',terracota:'#C85A32',salvia:'#4A7C6F'},fontFamily:{titulo:['Montserrat','system-ui','sans-serif'],texto:['Inter','system-ui','sans-serif']}}}}
+</script>
+<style>
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light}
+body{margin:0;background:#FAF9F6;color:#1f2a36;font-family:Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;text-wrap:balance}
+.cartao{background:#fff;border:1px solid #ece8df;border-top:6px solid var(--cor,#16324F);border-radius:16px;box-shadow:0 1px 2px rgba(22,50,79,.06)}
+.campo label,.campo .rotulo{display:block;font-weight:600;font-size:15px;line-height:1.45;color:#16324F}
+.campo .ajuda{display:block;font-size:13.5px;color:#6b7480;margin-top:2px;line-height:1.45}
+.campo textarea,.campo input[type=text]{width:100%;margin-top:8px;padding:12px 14px;border:1.5px solid #dcd8cf;border-radius:12px;font:15px/1.5 Inter,system-ui,sans-serif;background:#FAF9F6;color:#1f2a36;transition:border-color .15s}
+.campo textarea{min-height:96px;resize:vertical}
+.campo textarea.amplo{min-height:260px}
+.campo textarea:focus,.campo input[type=text]:focus{border-color:var(--cor,#16324F);background:#fff;outline:none}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #C85A32;outline-offset:2px}
+.apoio{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:14px 18px;background:#f8ebe5;border-left:5px solid #C85A32;font-size:15.5px;line-height:1.5}
+.instrucao{font-size:15.5px;line-height:1.65;color:#2b3742}
+.btn{min-height:44px;padding:10px 22px;border-radius:999px;font-weight:600;font-family:Montserrat,system-ui,sans-serif;font-size:15px;transition:background .15s,opacity .15s;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.passo{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:4px;cursor:pointer;min-height:44px;flex:1}
+.passo:disabled{cursor:not-allowed}
+.passo .bola{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 15px Montserrat,sans-serif;border:2px solid #cfd5dc;color:#8a939d;background:#fff;transition:all .2s}
+.passo.feito .bola{background:#4A7C6F;border-color:#4A7C6F;color:#fff}
+.passo.atual .bola{background:#C85A32;border-color:#C85A32;color:#fff;box-shadow:0 0 0 4px rgba(200,90,50,.18)}
+.passo .nome{font-size:11.5px;font-weight:600;color:#8a939d;text-align:center;line-height:1.2;font-family:Montserrat,sans-serif}
+.passo.atual .nome{color:#C85A32}.passo.feito .nome{color:#4A7C6F}
+.trilho{height:6px;border-radius:99px;background:#e6e2d9;overflow:hidden}
+.trilho>div{height:100%;background:linear-gradient(90deg,#4A7C6F,#C85A32);transition:width .35s ease}
+.modelo{white-space:pre-wrap;font-size:15px;line-height:1.65;background:#FAF9F6;border:1.5px dashed #b9c3cd;border-radius:14px;padding:18px 20px;color:#1f2a36}
+.ph{background:#fbe3d8;color:#a9481f;border-radius:6px;padding:1px 6px;font-weight:600}
+.ok{background:#e1eee9;color:#2f5d51;border-radius:6px;padding:1px 4px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid #e2ddd3;border-radius:12px;cursor:pointer;background:#fff;min-height:44px;line-height:1.45}
+.check:hover{border-color:#4A7C6F}
+.check input{width:20px;height:20px;margin-top:1px;accent-color:#4A7C6F;flex:none}
+.salvo{opacity:0;transition:opacity .3s}.salvo.on{opacity:1}
+.etapa{display:none}.etapa.ativa{display:block}
+.so-print{display:none}
+.hidden{display:none!important}
+.rel h3{color:#16324F;font-size:17px;margin:22px 0 8px;padding-bottom:4px;border-bottom:2px solid #e6e2d9}
+.rel dt{font-weight:600;font-size:13.5px;color:#4A7C6F;margin-top:10px}
+.rel dd{margin:2px 0 0;white-space:pre-wrap;font-size:14.5px;line-height:1.55}
+.rel .vazio{color:#9aa2ab;font-style:italic}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  .no-print{display:none!important}
+  .so-print{display:block!important}
+  body{background:#fff;font-size:12pt}
+  header{background:#fff!important;color:#16324F!important;border-bottom:2px solid #16324F}
+  header p{color:#333!important}
+  #relatorio{border:0!important;box-shadow:none!important;padding:0!important}
+  .rel h3{break-after:avoid}
+  .rel dt{break-after:avoid}
+  .rel dd{break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{margin:16mm}
+}
+</style>
+</head>
+<body class="min-h-screen">
+<header class="bg-petroleo text-white">
+  <div class="max-w-3xl mx-auto px-5 pt-9 pb-8">
+    <p class="text-[13px] font-semibold tracking-wide uppercase text-[#f0b49c] font-titulo">Roteiro de Interação Autorregulada • Pág. 14</p>
+    <h1 class="mt-2 text-[28px] sm:text-[36px] font-extrabold leading-tight">Modelo 1 — Avaliação e Refinamento</h1>
+    <p class="mt-2 text-[15px] text-white/80">Prompt de avaliação e refinamento do seu rascunho, em 5 etapas autorreguladas</p>
+    <p class="mt-5 text-[15px] leading-relaxed text-white/90 no-print">Comece pelo seu próprio rascunho. O Modelo 1 só é liberado depois que você registrar o seu ponto de partida. Tudo é salvo automaticamente neste navegador.</p>
+  </div>
+</header>
+
+<nav class="no-print sticky top-0 z-10 bg-[#FAF9F6]/95 backdrop-blur border-b border-[#ece8df]" aria-label="Progresso do roteiro">
+  <div class="max-w-3xl mx-auto px-3 sm:px-5 pt-3 pb-3">
+    <div class="flex items-start justify-between gap-1" id="passos"></div>
+    <div class="trilho mt-2" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="trilho" aria-label="Progresso"><div id="barra" style="width:0%"></div></div>
+  </div>
+</nav>
+
+<main class="max-w-3xl mx-auto px-5 py-8">
+
+<!-- ETAPA 1 -->
+<section class="etapa cartao p-6 sm:p-8" data-etapa="1" style="--cor:#16324F">
+  <p class="font-titulo text-[13px] font-bold uppercase tracking-wide text-terracota">Etapa 1 de 5</p>
+  <h2 class="mt-1 text-petroleo text-[23px] font-extrabold">Ponto de partida</h2>
+  <p class="mt-1 text-[14px] font-semibold text-[#56606b]">Responda antes de consultar o Modelo 1</p>
+  <p class="instrucao mt-4">Antes de abrir a ferramenta de IAGen, registre o seu rascunho prévio autoral. Em seguida, escreva o comando que você faria para esta tarefa, do seu próprio modo, sem consultar o modelo sugerido, e registre em duas frases o que você quer obter com a interação e o que já tem em mãos sobre o tema.</p>
+  <p class="apoio mt-5"><span aria-hidden="true">❓</span><span><strong class="font-titulo text-terracota">Pergunta de apoio:</strong> Sem o modelo, o que eu pediria, por onde eu começaria e qual é o meu rascunho inicial?</span></p>
+  <div class="grid gap-6 mt-6">
+    <div class="campo"><label for="e1_rascunho">a) Meu rascunho prévio autoral</label><span class="ajuda">Escrito com as suas próprias palavras, a partir das fontes que leu e das suas anotações.</span><textarea id="e1_rascunho" class="amplo" data-campo placeholder="Cole ou escreva aqui o seu rascunho..."></textarea></div>
+    <div class="campo"><label for="e1_comando">b) O comando que eu faria, do meu próprio modo, sem o modelo</label><textarea id="e1_comando" data-campo placeholder="Escreva o prompt que você enviaria espontaneamente..."></textarea></div>
+    <div class="campo"><label for="e1_objetivo">c) Em duas frases: o que quero obter com a interação e o que já tenho em mãos sobre o tema</label><textarea id="e1_objetivo" data-campo placeholder="1) Quero obter... 2) Já tenho..."></textarea></div>
+  </div>
+  <p id="erro1" class="mt-4 text-[14px] text-[#a9481f] min-h-[1.4em]" role="alert"></p>
+  <div class="mt-2 flex flex-wrap gap-3 justify-end no-print">
+    <button type="button" id="liberar" class="btn bg-terracota text-white hover:bg-[#a9481f]">Avançar e Liberar Modelo 1 →</button>
+  </div>
+</section>
+
+<!-- ETAPA 2 -->
+<section class="etapa cartao p-6 sm:p-8" data-etapa="2" style="--cor:#C85A32">
+  <p class="font-titulo text-[13px] font-bold uppercase tracking-wide text-terracota">Etapa 2 de 5</p>
+  <h2 class="mt-1 text-petroleo text-[23px] font-extrabold">Comando enviado</h2>
+  <p class="mt-1 text-[14px] font-semibold text-[#56606b]">Nesta etapa, consulte e adapte o Modelo 1</p>
+  <p class="instrucao mt-4">Cole o comando final que você enviou, com o Modelo 1 adaptado ao seu tema e ao seu rascunho. Registre o que você acrescentou de seu, o objetivo, o contexto, as restrições e as bases ou referências que indicou, verificando se o comando ficou conciso, lógico e explícito (CLEAR).</p>
+  <p class="apoio mt-5"><span aria-hidden="true">❓</span><span><strong class="font-titulo text-terracota">Pergunta de apoio:</strong> O que eu substituí pelos meus dados, pelo meu objetivo e pelas minhas referências?</span></p>
+
+  <div class="mt-7 rounded-2xl border border-[#ece8df] bg-[#fdfcfa] p-5 sm:p-6">
+    <h3 class="text-petroleo text-[18px] font-bold">Construtor do Modelo 1 — Prompt de avaliação e refinamento</h3>
+    <div class="grid gap-5 mt-4">
+      <div class="campo"><label for="e2_tema">Tema da atividade</label><span class="ajuda">Substitui “[defina o tema da atividade]”.</span><input type="text" id="e2_tema" data-campo placeholder="Ex.: letramento em IA generativa na formação docente"></div>
+      <div class="campo"><label for="e2_rascunho">Meu rascunho (puxado da Etapa 1)</label><span class="ajuda">Substitui “[cole aqui o texto que você produziu]”. Você pode ajustá-lo aqui sem alterar o registro da Etapa 1.</span><textarea id="e2_rascunho" data-campo class="amplo" style="min-height:160px"></textarea>
+        <button type="button" id="puxar" class="mt-2 text-[14px] font-semibold text-salvia underline underline-offset-2 no-print">↻ Puxar novamente o rascunho da Etapa 1</button></div>
+    </div>
+    <p class="mt-6 font-titulo text-[13px] font-bold uppercase tracking-wide text-salvia">Pré-visualização do comando</p>
+    <div id="preview" class="modelo mt-2" aria-live="polite"></div>
+    <div class="mt-3 flex flex-wrap gap-3 items-center no-print">
+      <button type="button" id="copiarCmd" class="btn bg-petroleo text-white hover:bg-[#0f2439]">Copiar Comando</button>
+      <span id="avisoCmd" class="text-[14px]" role="status" aria-live="polite"></span>
+    </div>
+    <textarea id="copiaManualCmd" class="hidden w-full h-40 mt-3 p-3 border rounded-lg text-[13px] font-mono" readonly aria-label="Comando para copiar manualmente"></textarea>
+  </div>
+
+  <div class="grid gap-6 mt-7">
+    <div class="campo"><label for="e2_enviado">Comando final que eu enviei</label><span class="ajuda">Cole exatamente o que foi enviado à ferramenta, com as suas adaptações.</span><textarea id="e2_enviado" data-campo style="min-height:160px"></textarea>
+      <button type="button" id="usarPreview" class="mt-2 text-[14px] font-semibold text-salvia underline underline-offset-2 no-print">Usar o texto da pré-visualização como ponto de partida</button></div>
+    <div class="campo"><label for="e2_adaptacoes">O que eu acrescentei de meu</label><span class="ajuda">Objetivo, contexto, restrições e as bases ou referências que indiquei.</span><textarea id="e2_adaptacoes" data-campo></textarea></div>
+    <fieldset class="campo">
+      <legend class="rotulo">Checklist rápido CLEAR: meu comando ficou…</legend>
+      <div class="grid sm:grid-cols-3 gap-3 mt-3">
+        <label class="check"><input type="checkbox" data-check id="c_conciso"><span><strong>Conciso</strong><br><span class="text-[13px] text-[#6b7480]">Sem rodeios nem pedidos supérfluos.</span></span></label>
+        <label class="check"><input type="checkbox" data-check id="c_logico"><span><strong>Lógico</strong><br><span class="text-[13px] text-[#6b7480]">Pedidos em ordem e coerentes entre si.</span></span></label>
+        <label class="check"><input type="checkbox" data-check id="c_explicito"><span><strong>Explícito</strong><br><span class="text-[13px] text-[#6b7480]">Objetivo, contexto e formato declarados.</span></span></label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<!-- ETAPA 3 -->
+<section class="etapa cartao p-6 sm:p-8" data-etapa="3" style="--cor:#4A7C6F">
+  <p class="font-titulo text-[13px] font-bold uppercase tracking-wide text-terracota">Etapa 3 de 5</p>
+  <h2 class="mt-1 text-petroleo text-[23px] font-extrabold">Devolução e conferência científica</h2>
+  <p class="instrucao mt-4">Registre o trecho da devolução da ferramenta em que você se apoiou ou que recusou, sem transcrever toda a resposta. Registre também o que você fez para conferir as informações, os erros, simplificações ou referências sem sustentação que identificou, e o que eventualmente aceitou sem conferir.</p>
+  <fieldset class="campo mt-6">
+    <legend class="rotulo">Perguntas de apoio — marque o que você fez</legend>
+    <div class="grid gap-3 mt-3">
+      <label class="check"><input type="checkbox" data-check id="c_abri"><span>Abri a fonte indicada?</span></label>
+      <label class="check"><input type="checkbox" data-check id="c_existe"><span>Ela realmente existe?</span></label>
+      <label class="check"><input type="checkbox" data-check id="c_sustenta"><span>O trecho sustenta o que foi afirmado?</span></label>
+    </div>
+  </fieldset>
+  <div class="grid gap-6 mt-6">
+    <div class="campo"><label for="e3_trecho">Trecho da devolução em que me apoiei ou que recusei</label><span class="ajuda">Sem transcrever toda a resposta. Indique se foi aproveitado ou recusado.</span><textarea id="e3_trecho" data-campo></textarea></div>
+    <div class="campo"><label for="e3_conferencia">O que fiz para conferir as informações</label><textarea id="e3_conferencia" data-campo placeholder="Ex.: busquei a referência no Google Acadêmico, na SciELO, no Portal de Periódicos CAPES..."></textarea></div>
+    <div class="campo"><label for="e3_erros">Erros, simplificações ou referências sem sustentação que identifiquei</label><textarea id="e3_erros" data-campo></textarea></div>
+    <div class="campo"><label for="e3_semconferir">O que eventualmente aceitei sem conferir</label><textarea id="e3_semconferir" data-campo></textarea></div>
+  </div>
+</section>
+
+<!-- ETAPA 4 -->
+<section class="etapa cartao p-6 sm:p-8" data-etapa="4" style="--cor:#16324F">
+  <p class="font-titulo text-[13px] font-bold uppercase tracking-wide text-terracota">Etapa 4 de 5</p>
+  <h2 class="mt-1 text-petroleo text-[23px] font-extrabold">Decisão, voz autoral e texto final</h2>
+  <p class="instrucao mt-4">Registre o que você manteve, o que recusou, o que corrigiu, o que complementou com material próprio e o que pediu para refazer na rodada complementar. Anexe sua versão final autoral e indique o que mudou em relação à sugestão da ferramenta.</p>
+  <p class="apoio mt-5"><span aria-hidden="true">❓</span><span><strong class="font-titulo text-terracota">Perguntas de apoio:</strong> O que aceitei sem alterar, o que recusei, o que tive de acrescentar e como garanti que a minha voz autoral foi preservada?</span></p>
+  <div class="grid sm:grid-cols-2 gap-6 mt-6">
+    <div class="campo"><label for="e4_mantive">O que mantive</label><textarea id="e4_mantive" data-campo></textarea></div>
+    <div class="campo"><label for="e4_recusei">O que recusei</label><textarea id="e4_recusei" data-campo></textarea></div>
+    <div class="campo"><label for="e4_corrigi">O que corrigi</label><textarea id="e4_corrigi" data-campo></textarea></div>
+    <div class="campo"><label for="e4_complementei">O que complementei com material próprio</label><textarea id="e4_complementei" data-campo></textarea></div>
+  </div>
+  <div class="grid gap-6 mt-6">
+    <div class="campo"><label for="e4_refazer">O que pedi para refazer na rodada complementar</label><textarea id="e4_refazer" data-campo></textarea></div>
+    <div class="campo"><label for="e4_final">Minha versão final autoral</label><textarea id="e4_final" data-campo class="amplo" style="min-height:320px" placeholder="Cole aqui o seu texto final..."></textarea></div>
+    <div class="campo"><label for="e4_mudou">O que mudou em relação à sugestão da ferramenta</label><textarea id="e4_mudou" data-campo></textarea></div>
+  </div>
+</section>
+
+<!-- ETAPA 5 -->
+<section class="etapa" data-etapa="5">
+  <div class="cartao p-6 sm:p-8 no-print" style="--cor:#4A7C6F">
+    <p class="font-titulo text-[13px] font-bold uppercase tracking-wide text-terracota">Etapa 5 de 5</p>
+    <h2 class="mt-1 text-petroleo text-[23px] font-extrabold">Autorreflexão</h2>
+    <p class="instrucao mt-4">Responda a duas questões:</p>
+    <div class="grid gap-6 mt-5">
+      <div class="campo"><label for="e5_a">a) O que mudou no seu texto ou no seu entendimento por causa desta interação, e que parte dessa mudança veio de uma decisão sua?</label><textarea id="e5_a" data-campo style="min-height:130px"></textarea></div>
+      <div class="campo"><label for="e5_b">b) Que dificuldade permaneceu e o que você faria diferente na próxima vez?</label><textarea id="e5_b" data-campo style="min-height:130px"></textarea></div>
+    </div>
+  </div>
+
+  <div class="no-print mt-8 bg-white rounded-2xl border border-[#ece8df] p-6 sm:p-7">
+    <h2 class="text-petroleo text-[19px] font-bold">Exporte o seu portfólio</h2>
+    <p class="mt-2 text-[15px] leading-relaxed text-[#56606b]">O relatório abaixo reúne as 5 etapas. Copie-o para entregar na disciplina ou salve um PDF.</p>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <button type="button" id="btnCopiar" class="btn bg-petroleo text-white hover:bg-[#0f2439]">Copiar Portfólio Completo</button>
+      <button type="button" id="btnImprimir" class="btn bg-terracota text-white hover:bg-[#a9481f]">Imprimir / Salvar em PDF</button>
+      <button type="button" id="btnLimpar" class="btn text-[#56606b] underline underline-offset-2">Apagar tudo e recomeçar</button>
+    </div>
+    <p id="aviso" class="mt-3 text-[14px] min-h-[1.5em]" role="status" aria-live="polite"></p>
+    <textarea id="copiaManual" class="hidden w-full h-56 p-3 border rounded-lg text-[13px] font-mono" readonly aria-label="Texto do portfólio para copiar"></textarea>
+  </div>
+</section>
+
+<!-- RELATÓRIO (visível na etapa 5 e sempre na impressão) -->
+<section id="relatorio" class="cartao rel p-6 sm:p-8 mt-8 hidden" style="--cor:#C85A32">
+  <h2 class="text-petroleo text-[21px] font-extrabold">Relatório Consolidado da Interação</h2>
+  <p class="text-[14px] text-[#56606b] mt-1">Modelo 1 — Avaliação e Refinamento • Roteiro de Interação Autorregulada • <span id="dataRel"></span></p>
+  <div id="relConteudo"></div>
+</section>
+
+<div class="no-print mt-6 flex flex-wrap gap-3 justify-between" id="navegacao">
+  <button type="button" id="voltar" class="btn border-2 border-petroleo text-petroleo hover:bg-[#eef2f6]">← Voltar</button>
+  <button type="button" id="avancar" class="btn bg-petroleo text-white hover:bg-[#0f2439]">Avançar →</button>
+</div>
+<p class="salvo no-print text-[13px] mt-3 text-salvia text-right" id="salvo" aria-hidden="true">✓ Salvo automaticamente</p>
+</main>
+
+<footer class="max-w-3xl mx-auto px-5 pb-10 text-[13px] text-[#6b7480] no-print">
+  Atividade do e-book. Seus registros ficam salvos apenas neste navegador.
+</footer>
+
+<script>
+{
+const MODELO_PARTES=[
+ "Atue como tutor de escrita acadêmica com conhecimento sobre ",{ph:"tema",rot:"[defina o tema da atividade]"},", Li fontes científicas sobre o assunto, fiz anotações e escrevi o rascunho a seguir com minhas próprias palavras. Analise o meu texto e responda em passos numerados:\n1. O que demonstra que compreendi corretamente o tema;\n2. Quais lacunas conceituais ou de argumentação preciso aprofundar;\n3. Uma sugestão de reescrita em padrão acadêmico que preserve integralmente as minhas ideias originais.\nAo final, faça-me duas perguntas reflexivas para que eu verifique se a sua sugestão manteve a minha voz autoral e indique autores ou periódicos científicos reais e verificáveis para aprofundamento.\n\nMeu rascunho: ",{ph:"rascunho",rot:"[cole aqui o texto que você produziu]"}
+];
+const ETAPAS=[
+ {n:1,nome:"Ponto de partida",titulo:"Ponto de partida",campos:[["e1_rascunho","Meu rascunho prévio autoral"],["e1_comando","O comando que eu faria sem o modelo"],["e1_objetivo","O que quero obter e o que já tenho sobre o tema"]]},
+ {n:2,nome:"Comando enviado",titulo:"Comando enviado",campos:[["e2_tema","Tema da atividade"],["e2_enviado","Comando final enviado"],["e2_adaptacoes","O que acrescentei de meu (objetivo, contexto, restrições, referências)"]],checks:[["c_conciso","Conciso"],["c_logico","Lógico"],["c_explicito","Explícito"]],checkTit:"Checklist CLEAR"},
+ {n:3,nome:"Conferência",titulo:"Devolução e conferência científica",checks:[["c_abri","Abri a fonte indicada?"],["c_existe","Ela realmente existe?"],["c_sustenta","O trecho sustenta o que foi afirmado?"]],checkTit:"Perguntas de apoio",campos:[["e3_trecho","Trecho da devolução em que me apoiei ou que recusei"],["e3_conferencia","O que fiz para conferir as informações"],["e3_erros","Erros, simplificações ou referências sem sustentação identificados"],["e3_semconferir","O que aceitei sem conferir"]]},
+ {n:4,nome:"Voz autoral",titulo:"Decisão, voz autoral e texto final",campos:[["e4_mantive","O que mantive"],["e4_recusei","O que recusei"],["e4_corrigi","O que corrigi"],["e4_complementei","O que complementei com material próprio"],["e4_refazer","O que pedi para refazer na rodada complementar"],["e4_final","Minha versão final autoral"],["e4_mudou","O que mudou em relação à sugestão da ferramenta"]]},
+ {n:5,nome:"Autorreflexão",titulo:"Autorreflexão",campos:[["e5_a","a) O que mudou no seu texto ou no seu entendimento por causa desta interação, e que parte dessa mudança veio de uma decisão sua?"],["e5_b","b) Que dificuldade permaneceu e o que você faria diferente na próxima vez?"]]}
+];
+const KEY="modelo1-roteiro-v1";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={etapa:1,liberada:1,c:{},k:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object'){st.etapa=+s.etapa||1;st.liberada=+s.liberada||1;st.c=s.c||{};st.k=s.k||{}}}catch(e){}
+if(st.etapa>st.liberada)st.etapa=st.liberada;
+let tSalvo;
+const salvar=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}const s=$('salvo');s.classList.add('on');clearTimeout(tSalvo);tSalvo=setTimeout(()=>s.classList.remove('on'),1400)};
+const val=id=>(st.c[id]||'').trim();
+
+// Preenche campos salvos
+document.querySelectorAll('[data-campo]').forEach(el=>{el.value=st.c[el.id]||'';el.addEventListener('input',()=>{st.c[el.id]=el.value;salvar();if(el.id.startsWith('e2_'))preview();relatorio();if(el.id.startsWith('e1_'))$('erro1').textContent=''})});
+document.querySelectorAll('[data-check]').forEach(el=>{el.checked=!!st.k[el.id];el.addEventListener('change',()=>{st.k[el.id]=el.checked;salvar();relatorio()})});
+
+// Comando do Modelo 1
+function comandoTexto(){return MODELO_PARTES.map(p=>typeof p==='string'?p:(p.ph==='tema'?(val('e2_tema')||p.rot):(val('e2_rascunho')||p.rot))).join('')}
+function preview(){
+  $('preview').innerHTML=MODELO_PARTES.map(p=>{if(typeof p==='string')return esc(p);const v=p.ph==='tema'?val('e2_tema'):val('e2_rascunho');return v?`<span class="ok">${esc(v)}</span>`:`<span class="ph">${esc(p.rot)}</span>`}).join('');
+}
+function puxarRascunho(){st.c.e2_rascunho=st.c.e1_rascunho||'';$('e2_rascunho').value=st.c.e2_rascunho;salvar();preview();relatorio()}
+$('puxar').addEventListener('click',puxarRascunho);
+$('usarPreview').addEventListener('click',()=>{const el=$('e2_enviado');if(el.value.trim()&&el.dataset.conf!=='1'){el.dataset.conf='1';$('usarPreview').textContent='O campo já tem texto. Clique de novo para substituir.';setTimeout(()=>{el.dataset.conf='';$('usarPreview').textContent='Usar o texto da pré-visualização como ponto de partida'},4000);return}
+  el.value=comandoTexto();st.c.e2_enviado=el.value;el.dataset.conf='';$('usarPreview').textContent='Usar o texto da pré-visualização como ponto de partida';salvar();relatorio();el.focus()});
+
+async function copiar(txt,taId){
+  try{await navigator.clipboard.writeText(txt);return true}
+  catch(e){const ta=$(taId);ta.value=txt;ta.classList.remove('hidden');ta.focus();ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}return ok}
+}
+let tCmd;
+$('copiarCmd').addEventListener('click',async()=>{
+  const b=$('copiarCmd'),ok=await copiar(comandoTexto(),'copiaManualCmd');
+  if(ok){b.textContent='✓ Copiado!';b.classList.add('bg-salvia');$('avisoCmd').textContent='';$('avisoCmd').style.color='#3b6559';
+    if(!val('e2_tema'))$('avisoCmd').textContent='Atenção: o tema ainda não foi preenchido.',$('avisoCmd').style.color='#a9481f';
+    clearTimeout(tCmd);tCmd=setTimeout(()=>{b.textContent='Copiar Comando';b.classList.remove('bg-salvia')},2000)}
+  else{$('avisoCmd').textContent='Selecione o texto abaixo e copie (Ctrl+C).';$('avisoCmd').style.color='#a9481f'}
+});
+
+// Navegação e progresso
+$('passos').innerHTML=ETAPAS.map(e=>`<button type="button" class="passo" data-ir="${e.n}" aria-label="Etapa ${e.n}: ${esc(e.nome)}"><span class="bola">${e.n}</span><span class="nome">${esc(e.nome)}</span></button>`).join('');
+document.querySelectorAll('.passo').forEach(b=>b.addEventListener('click',()=>ir(+b.dataset.ir)));
+
+function render(){
+  document.querySelectorAll('.etapa').forEach(s=>s.classList.toggle('ativa',+s.dataset.etapa===st.etapa));
+  document.querySelectorAll('.passo').forEach(b=>{const n=+b.dataset.ir;b.disabled=n>st.liberada;b.classList.toggle('atual',n===st.etapa);b.classList.toggle('feito',n!==st.etapa&&n<st.liberada||(n<st.etapa));b.setAttribute('aria-current',n===st.etapa?'step':'false');b.title=n>st.liberada?(n===2?'Bloqueada: conclua a Etapa 1 para liberar o Modelo 1':'Bloqueada: avance pelas etapas anteriores'):''});
+  const pct=Math.round((st.etapa-1)/4*100);$('barra').style.width=pct+'%';$('trilho').setAttribute('aria-valuenow',pct);$('trilho').setAttribute('aria-valuetext',`Etapa ${st.etapa} de 5`);
+  $('voltar').style.visibility=st.etapa>1?'visible':'hidden';
+  $('avancar').style.display=(st.etapa===1||st.etapa===5)?'none':'';
+  $('relatorio').classList.toggle('hidden',st.etapa!==5);
+  if(st.etapa===2)preview();
+}
+function ir(n,foco){
+  if(n<1||n>5||n>st.liberada)return;
+  st.etapa=n;salvar();render();
+  window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  const sec=document.querySelector(`.etapa[data-etapa="${n}"]`);const h=sec.querySelector('h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}
+}
+$('liberar').addEventListener('click',()=>{
+  const falta=ETAPAS[0].campos.filter(([id])=>!val(id)).map(([,r])=>r);
+  if(falta.length){$('erro1').textContent='Preencha antes de liberar o Modelo 1: '+falta.join('; ')+'.';const p=ETAPAS[0].campos.find(([id])=>!val(id));$(p[0]).focus();return}
+  if(st.liberada<2)st.liberada=2;
+  if(!val('e2_rascunho'))puxarRascunho();
+  ir(2);
+});
+$('avancar').addEventListener('click',()=>{const n=st.etapa+1;if(st.liberada<n)st.liberada=n;ir(n)});
+$('voltar').addEventListener('click',()=>ir(st.etapa-1));
+
+// Relatório
+const dataHoje=new Date().toLocaleDateString('pt-BR');
+function relatorio(){
+  let h='';
+  ETAPAS.forEach(e=>{
+    h+=`<h3>Etapa ${e.n} — ${esc(e.titulo)}</h3><dl>`;
+    if(e.n===2)h+=`<dt>Comando do Modelo 1 (gerado no construtor)</dt><dd>${esc(comandoTexto())}</dd>`;
+    e.campos.forEach(([id,r])=>{const v=val(id);h+=`<dt>${esc(r)}</dt><dd>${v?esc(v):'<span class="vazio">(não preenchido)</span>'}</dd>`});
+    if(e.checks)h+=`<dt>${esc(e.checkTit)}</dt><dd>${e.checks.map(([id,r])=>`${st.k[id]?'☑':'☐'} ${esc(r)}`).join('\n')}</dd>`;
+    h+='</dl>';
+  });
+  $('relConteudo').innerHTML=h;
+}
+function textoPortfolio(){
+  const L=["MODELO 1 — AVALIAÇÃO E REFINAMENTO","Relatório Consolidado da Interação • Roteiro de Interação Autorregulada",`Data: ${new Date().toLocaleDateString('pt-BR')}`,""];
+  ETAPAS.forEach(e=>{
+    L.push(`ETAPA ${e.n}. ${e.titulo.toUpperCase()}`,"");
+    if(e.n===2)L.push("Comando do Modelo 1 (gerado no construtor):",comandoTexto(),"");
+    e.campos.forEach(([id,r])=>L.push(`${r}:`,val(id)||"(não preenchido)",""));
+    if(e.checks)L.push(`${e.checkTit}:`,...e.checks.map(([id,r])=>`[${st.k[id]?'x':' '}] ${r}`),"");
+  });
+  return L.join("\n");
+}
+const aviso=(t,ok)=>{$('aviso').textContent=t;$('aviso').style.color=ok?'#3b6559':'#a9481f'};
+$('btnCopiar').addEventListener('click',async()=>{
+  const ok=await copiar(textoPortfolio(),'copiaManual');
+  aviso(ok?"Portfólio copiado! Cole no ambiente de entrega da disciplina.":"Não foi possível copiar automaticamente. Selecione o texto abaixo e copie (Ctrl+C).",ok);
+});
+$('btnImprimir').addEventListener('click',()=>{relatorio();try{window.print()}catch(e){}aviso('Se a janela de impressão não abrir, use o menu do navegador (Ctrl+P) e escolha "Salvar como PDF".',true)});
+$('btnLimpar').addEventListener('click',()=>{
+  const b=$('btnLimpar');
+  if(b.dataset.confirma!=="1"){b.dataset.confirma="1";b.textContent="Clique de novo para confirmar";setTimeout(()=>{b.dataset.confirma="";b.textContent="Apagar tudo e recomeçar"},4000);return}
+  st={etapa:1,liberada:1,c:{},k:{}};salvar();
+  document.querySelectorAll('[data-campo]').forEach(el=>el.value='');document.querySelectorAll('[data-check]').forEach(el=>el.checked=false);
+  b.dataset.confirma="";b.textContent="Apagar tudo e recomeçar";aviso('',true);relatorio();ir(1);
+});
+// Na impressão, mostra sempre o relatório com as 5 etapas
+window.addEventListener('beforeprint',()=>{relatorio();$('relatorio').classList.remove('hidden');document.querySelectorAll('.etapa').forEach(s=>s.classList.add('no-print'))});
+window.addEventListener('afterprint',()=>{document.querySelectorAll('.etapa').forEach(s=>s.classList.remove('no-print'));render()});
+
+$('dataRel').textContent=dataHoje;
+relatorio();render();
+}
+</script>
+</body>
+</html>
