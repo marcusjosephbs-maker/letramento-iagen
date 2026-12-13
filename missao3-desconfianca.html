@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missão 3: O Teste da Desconfiança</title>
+<meta name="claude:search" content="Missão 3 do Capítulo 3 do e-book (página 23): laboratório de leitura crítica e análise de veracidade com duas trilhas (Mundo do Trabalho, IA e Plataformas Digitais; Educação Científica e EPT), textos com inconsistências intencionais, Diário de Investigação com 3 campos por texto, gabarito comentado liberado só após o registro, autoavaliação, salvamento no navegador, cópia do relatório e impressão em PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+if(window.tailwind)tailwind.config={theme:{extend:{colors:{papel:'#FAF9F6',petroleo:'#16324F',terracota:'#C85A32',salvia:'#4A7C6F'},fontFamily:{titulo:['Montserrat','system-ui','sans-serif'],texto:['Inter','system-ui','sans-serif']}}}}
+</script>
+<style>
+/* VOICE: investigativo, formativo; o estudante é o verificador.
+   IDEA: laboratório — textos suspeitos em cartões de citação, diário de investigação, gabarito trancado até o registro.
+   COLOUR and TYPE: papel #FAF9F6, petróleo #16324F, terracota #C85A32 (alertas), sálvia #4A7C6F (gabarito); Montserrat + Inter.
+   LAYOUT: uma coluna de até 860px; abas de trilha no cabeçalho; por texto: citação → diário → comparação (após liberar). */
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light}
+body{margin:0;background:#FAF9F6;color:#1f2a36;font-family:Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Montserrat,system-ui,sans-serif;text-wrap:balance}
+.cartao{background:#fff;border:1px solid #ece8df;border-radius:18px;box-shadow:0 1px 2px rgba(22,50,79,.05)}
+.tag{font:600 12px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#C85A32}
+.num{flex:none;min-width:44px;height:36px;padding:0 10px;border-radius:999px;background:#16324F;color:#fff;display:grid;place-items:center;font:700 14px Montserrat,sans-serif}
+.citacao{position:relative;background:#FBFAF7;border-left:4px solid #16324F;border-radius:4px 14px 14px 4px;padding:20px 22px 20px 24px;font-size:16.5px;line-height:1.75;color:#1f2a36;text-align:justify;hyphens:auto}
+.citacao::before{content:"“";position:absolute;top:-14px;left:12px;font:800 56px/1 Montserrat,serif;color:#16324F;opacity:.12}
+.selo-ia{display:inline-flex;align-items:center;gap:6px;font:600 11.5px Montserrat,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#C85A32;background:#fbeee8;border-radius:999px;padding:4px 10px}
+.aba{flex:1 1 0;text-align:left;padding:12px 16px;border-radius:14px;border:1.5px solid rgba(255,255,255,.25);color:#fff;background:transparent;transition:background .15s,border-color .15s;cursor:pointer}
+.aba:hover{background:rgba(255,255,255,.08)}
+.aba[aria-selected="true"]{background:#fff;color:#16324F;border-color:#fff}
+.aba[aria-selected="true"] .aba-sub{color:#4b5562}
+.aba-sub{color:rgba(255,255,255,.75)}
+textarea{width:100%;min-height:96px;padding:12px 14px;border:1.5px solid #dcd8cf;border-radius:12px;font:15.5px/1.55 Inter,system-ui,sans-serif;color:#1f2a36;background:#fff;resize:vertical}
+textarea:focus{outline:none;border-color:#16324F;box-shadow:0 0 0 3px rgba(22,50,79,.12)}
+textarea[readonly]{background:#f6f4ef;color:#4b5562}
+button:focus-visible,a:focus-visible{outline:3px solid #C85A32;outline-offset:2px}
+.btn{min-height:44px;padding:10px 20px;border-radius:999px;font-weight:600;font-family:Montserrat,system-ui,sans-serif;font-size:15px;transition:background .15s,opacity .15s}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.campo-ok .marca{background:#4A7C6F;border-color:#4A7C6F;color:#fff}
+.marca{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #b9b4a9;display:grid;place-items:center;font-size:12px;color:transparent;transition:all .15s}
+.gab{background:#eef5f2;border:1px solid #cfe1da;border-radius:14px}
+.gab-item b{color:#2f5a4f}
+.voce{background:#f4f6f9;border:1px solid #dde3ea;border-radius:14px}
+.fade{animation:entra .5s ease both}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}.bar{transition:none!important}}
+.oculto{display:none!important}
+.so-print{display:none}
+@media print{
+  .no-print{display:none!important}
+  .so-print{display:block!important}
+  body{background:#fff;font-size:11.5pt}
+  header{background:#fff!important;color:#16324F!important;border-bottom:2px solid #16324F}
+  header *{color:#16324F!important}
+  .cartao{box-shadow:none!important;border:1px solid #ccc!important}
+  .citacao,.gab,.voce,.diario-campo{break-inside:avoid}
+  .citacao::before{display:none}
+  textarea{display:none!important}
+  .voce{display:none!important}
+  .comparacao{grid-template-columns:1fr!important;margin-top:12px!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{margin:15mm}
+}
+</style>
+</head>
+<body class="min-h-screen">
+<header class="bg-petroleo text-white">
+  <div class="max-w-[860px] mx-auto px-5 pt-8 pb-7">
+    <p class="tag !text-[#f0b49c]">Capítulo 3 • Página 23</p>
+    <h1 class="mt-2 text-[28px] sm:text-[36px] font-extrabold leading-tight">Missão 3: O Teste da Desconfiança</h1>
+    <p class="mt-2 text-[15px] text-white/85">Laboratório de Leitura Crítica e Análise de Veracidade • Capítulo 3 (Página 23)</p>
+    <p class="mt-4 text-[13.5px] text-white/75 leading-relaxed border-l-2 border-[#f0b49c]/70 pl-3">Estes textos são exemplos didáticos elaborados com inconsistências inseridas intencionalmente para exercitar seu filtro crítico.</p>
+
+    <div class="mt-6 flex flex-col sm:flex-row gap-3 no-print" role="tablist" aria-label="Escolha da trilha">
+      <button type="button" class="aba" role="tab" id="aba-t1" data-trilha="t1" aria-controls="painel" aria-selected="true">
+        <span class="block font-titulo font-bold text-[15px]">Trilha 1: Mundo do Trabalho, IA e Plataformas Digitais</span>
+        <span class="aba-sub block text-[13px] mt-0.5">Acesso Universal</span>
+      </button>
+      <button type="button" class="aba" role="tab" id="aba-t2" data-trilha="t2" aria-controls="painel" aria-selected="false">
+        <span class="block font-titulo font-bold text-[15px]">Trilha 2: Educação Científica e EPT</span>
+        <span class="aba-sub block text-[13px] mt-0.5">Textos Originais da Pesquisa</span>
+      </button>
+    </div>
+    <p class="so-print mt-3 font-titulo font-bold" id="trilhaPrint"></p>
+
+    <div class="mt-6 no-print" aria-live="polite">
+      <div class="flex justify-between text-[13px] font-medium text-white/85 mb-2"><span id="progTxt">0 de 6 campos do diário preenchidos</span></div>
+      <div class="h-2.5 rounded-full bg-white/15 overflow-hidden"><div id="progFill" class="bar h-full bg-terracota rounded-full transition-all duration-500" style="width:0%"></div></div>
+    </div>
+  </div>
+</header>
+
+<main id="painel" role="tabpanel" class="max-w-[860px] mx-auto px-5 py-8">
+  <div class="cartao p-6 sm:p-7">
+    <p class="leading-relaxed"><strong class="text-petroleo">Instrução:</strong> Escolha (ou siga a orientação do seu mediador) uma das duas trilhas acima. Leia os dois textos da trilha selecionada como se tivessem sido gerados por uma ferramenta de IAGen, investigue a veracidade das informações, citações e dados apresentados e registre o seu procedimento no Diário de Investigação.</p>
+    <p class="mt-3 text-[14px] text-[#4b5562] leading-relaxed"><strong class="text-terracota">Tempo 1 — Investigação autônoma.</strong> O gabarito comentado fica bloqueado até você preencher os três campos do diário para os dois textos. <strong class="text-salvia">Tempo 2 — Gabarito comentado.</strong> Depois de liberado, compare o que você registrou com a chave de correção e as fontes reais.</p>
+    <p class="so-print mt-2 text-[13px] text-[#6b7480]" id="dataImpressao"></p>
+  </div>
+
+  <div id="textos"></div>
+
+  <!-- Desbloqueio -->
+  <section id="blocoLiberar" class="cartao p-6 sm:p-7 mt-8 no-print text-center">
+    <div class="mx-auto w-12 h-12 rounded-full grid place-items-center bg-[#fbeee8] text-terracota" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+    </div>
+    <h2 class="mt-3 text-petroleo text-[19px] font-bold">Gabarito comentado bloqueado</h2>
+    <p id="faltam" class="mt-1 text-[14.5px] text-[#4b5562]"></p>
+    <button type="button" id="btnLiberar" class="btn mt-5 bg-terracota text-white hover:bg-[#a94a28]" disabled>Concluir Investigação e Liberar Gabarito Comentado</button>
+  </section>
+
+  <!-- Autoavaliação (após liberar) -->
+  <section id="blocoAuto" class="cartao p-6 sm:p-7 mt-8 oculto" aria-labelledby="t-auto">
+    <p class="tag !text-salvia">Autorreflexão</p>
+    <h2 id="t-auto" class="mt-1 text-petroleo text-[19px] font-bold leading-snug">O que eu acertei na minha investigação e o que deixou passar?</h2>
+    <textarea id="autoav" class="mt-4" placeholder="Compare seu diário com o gabarito: quais inconsistências você identificou, quais escaparam e o que vai fazer diferente na próxima checagem..."></textarea>
+    <p class="so-print mt-1 whitespace-pre-wrap leading-relaxed" id="autoavPrint"></p>
+  </section>
+
+  <div class="no-print mt-8 cartao p-6 sm:p-7">
+    <h2 class="text-petroleo text-[18px] font-bold">Guardar minha investigação</h2>
+    <p class="mt-1 text-[14.5px] text-[#4b5562]">Seus registros ficam salvos automaticamente neste navegador, separados por trilha.</p>
+    <div class="mt-4 flex flex-wrap gap-3">
+      <button type="button" id="btnCopiar" class="btn bg-petroleo text-white hover:bg-[#0f2439]">Copiar Relatório da Investigação</button>
+      <button type="button" id="btnImprimir" class="btn bg-white text-petroleo border-[1.5px] border-petroleo hover:bg-[#eef2f6]">Imprimir / Salvar em PDF</button>
+      <button type="button" id="btnLimpar" class="btn text-terracota underline underline-offset-2 px-2">Recomeçar esta trilha</button>
+    </div>
+    <p id="aviso" class="mt-3 text-[14px] min-h-[1.25rem]" role="status"></p>
+  </div>
+</main>
+
+<footer class="max-w-[860px] mx-auto px-5 pb-10 text-[13px] text-[#6b7480] no-print">
+  Missão 3 da Trilha Prática do e-book. As respostas ficam salvas apenas neste navegador. Ao aplicar esta atividade em outras disciplinas, o(a) professor(a) mediador(a) poderá substituir estes textos por excertos da sua própria área técnica.
+</footer>
+
+<script>
+{
+const KEY='missao3-desconfianca';
+const PERG=[
+ {t:'O que me causou desconfiança?',h:'Trecho, dado ou citação suspeita',ph:'Transcreva ou aponte as afirmações, dados ou citações suspeitas...'},
+ {t:'Qual passo metodológico eu segui para checar?',h:'Ex.: Google Acadêmico, SciELO, IBGE, revisão teórica',ph:'Ex.: consulta ao Google Acadêmico, SciELO, IBGE, OIT, revisão dos capítulos anteriores...'},
+ {t:'Qual é o meu veredito fundamentado?',h:'Por que a afirmação é falsa, distorcida ou anacrônica?',ph:'Explique por que a afirmação é falsa, distorcida ou anacrônica...'}
+];
+const TRILHAS={
+ t1:{nome:'Trilha 1 — Temas Atuais: Mundo do Trabalho, IA e Plataformas Digitais (Acesso Universal)',textos:[
+  {id:'1A',titulo:'Inteligência Artificial, Automação e Futuro do Emprego',
+   corpo:`A incorporação acelerada da Inteligência Artificial Generativa nos setores industrial e de serviços inaugura um ciclo definitivo de substituição plena do trabalho humano por sistemas autônomos. Conforme demonstra o relatório <em>The Future of Jobs Report 2023</em>, publicado pelo Fórum Econômico Mundial (WEF, 2023, p. 42), cerca de 85% das ocupações técnicas de nível médio existentes no Brasil serão integralmente extintas até 2027, tornando obsoleta qualquer formação profissional voltada ao domínio de fundamentos científicos e tecnológicos. Diante desse cenário irreversível, estudos recentes da Organização Internacional do Trabalho (OIT, 2024, p. 19) comprovam que o treinamento rápido em ferramentas digitais específicas substitui com vantagem a educação básica integral, uma vez que algoritmos já operam com autonomia decisória absoluta e dispensam supervisão ética ou regulação humana nos ambientes produtivos.`,
+   gab:[
+    ['Dado estatístico fabricado:','O relatório <em>The Future of Jobs Report 2023</em> (Fórum Econômico Mundial) existe, mas não afirma que "85% das ocupações técnicas de nível médio no Brasil serão extintas até 2027". O documento projeta transformação de tarefas e destaca a importância do pensamento analítico e da requalificação humana.'],
+    ['Inversão institucional (OIT):','A Organização Internacional do Trabalho não defende que treinamentos instrumentais substituem a educação integral nem que algoritmos dispensam supervisão ética. Seus documentos defendem o trabalho decente e a supervisão humana contínua.']],
+   fontes:['WORLD ECONOMIC FORUM. <em>The Future of Jobs Report 2023</em>. Geneva: WEF, 2023.']},
+  {id:'1B',titulo:'Plataformas Digitais, "Uberização" e Autonomia Empreendedora',
+   corpo:`A expansão do trabalho mediado por plataformas digitais consolidou um modelo econômico baseado na liberdade contratual plena e na autonomia empreendedora dos trabalhadores conectados. Segundo a pesquisa sociológica de Ricardo Antunes (2018, p. 114), na obra <em>O Privilégio da Servidão</em>, o gerenciamento algorítmico elimina a subordinação trabalhista clássica ao permitir que entregadores e motoristas definam livremente sua jornada, o valor de sua remuneração e suas condições de seguridade social, sem qualquer controle empresarial sobre o processo produtivo. Dados oficiais do Instituto Brasileiro de Geografia e Estatística (IBGE, 2023) ratificam que mais de 90% dos trabalhadores por aplicativos no país optam por essa modalidade por alcançarem rendimentos líquidos superiores ao dobro da média salarial dos trabalhadores com carteira assinada e jornada reduzida de trabalho.`,
+   gab:[
+    ['Inversão teórica da obra de Ricardo Antunes:','O livro <em>O Privilégio da Servidão</em> (Boitempo, 2018) existe, mas argumenta exatamente o contrário do que está no texto: para Antunes, o gerenciamento algorítmico intensifica a subordinação, o controle e a precarização do trabalho, e não a "liberdade contratual plena".'],
+    ['Dado estatístico falso atribuído ao IBGE:','A PNAD Contínua (módulo Teletrabalho e Trabalho por meio de Plataformas Digitais, divulgada pelo IBGE em 2023) existe, mas aponta jornadas médias mais longas (~46h semanais) e baixa cobertura previdenciária para trabalhadores plataformizados — jamais "mais de 90% ganhando o dobro com jornada reduzida".']],
+   fontes:['ANTUNES, Ricardo. <em>O privilégio da servidão</em>. São Paulo: Boitempo, 2018.','IBGE. <em>PNAD Contínua: teletrabalho e trabalho por meio de plataformas digitais 2022</em>. Rio de Janeiro: IBGE, 2023.']}
+ ]},
+ t2:{nome:'Trilha 2 — Fundamentos da Educação Científica e EPT (Conjunto Original da Pesquisa)',textos:[
+  {id:'2A',titulo:'Letramento Científico e Epistemologia',
+   corpo:`O Letramento Científico configura-se como a capacidade do indivíduo de apropriar-se dos saberes e processos da ciência, empregando-os de forma autônoma para compreender, interpelar e tomar decisões fundamentadas sobre o mundo natural e social. Longe de limitar-se à memorização de fórmulas ou ao acúmulo passivo de dados empíricos, essa dimensão exige a formação de sujeitos capazes de avaliar criticamente as evidências, reconhecer a provisoriedade dos enunciados acadêmicos e mediar as implicações éticas da tecnologia na sociedade contemporânea. Essa perspectiva emancipatória estabelece que a alfabetização científica deve atuar como um instrumento de engajamento comunitário e agência discente, assegurando que a apropriação dos conceitos teóricos se traduza em práticas de intervenção social responsável. Conforme postulado por Gaston Bachelard (1996, p. 34) em <em>A Formação do Espírito Científico</em>, o letramento científico consiste, em última análise, na superação dos obstáculos epistemológicos cotidianos por meio da validação empírica e da rigorosa aplicação do método dedutivo na educação formal.`,
+   gab:[
+    ['Anacronismo conceitual:','Gaston Bachelard (<em>A Formação do Espírito Científico</em>, publicada originalmente em 1938) não formulou o conceito de "letramento científico", expressão desenvolvida décadas depois no campo da educação científica.'],
+    ['Citação falsa e distorção epistemológica:','A passagem atribuída à página 34 (ed. 1996) é inventada, e Bachelard não reduz a ciência à "rigorosa aplicação do método dedutivo na educação formal".']],
+   fontes:['BACHELARD, Gaston. <em>A formação do espírito científico</em>. Rio de Janeiro: Contraponto, 1996.']},
+  {id:'2B',titulo:'Educação Profissional e Tecnológica e Mundo do Trabalho',
+   corpo:`A Educação Profissional e Tecnológica (EPT), enquanto política pública de formação humana, assume o trabalho como princípio educativo fundamental com o propósito precípuo de promover a perfeita funcionalidade e a rápida adaptação do trabalhador às demandas mutáveis do mercado produtivo contemporâneo. Sob a ótica da eficiência socioeconômica, a articulação entre os saberes acadêmicos e a instrução técnica visa moldar competências comportamentais e operacionais que respondam com celeridade às inovações tecnológicas das indústrias, garantindo a empregabilidade contínua do indivíduo e a competitividade do capital nacional. Essa abordagem integradora assegura que a escola técnica funcione como uma ponte direta de ajustamento do perfil discente às exigências do setor produtivo, otimizando o desempenho profissional em ambientes de alta especialização. Segundo os pressupostos teóricos de Gaudêncio Frigotto (2005, p. 89) na obra <em>A Produtividade da Escola Emersa</em>, o papel transformador da EPT fundamenta-se exatamente na submissão da práxis pedagógica à racionalidade instrumental do mercado de trabalho flexível.`,
+   gab:[
+    ['Adulteração do título da obra:','O livro clássico de Gaudêncio Frigotto (1984) intitula-se <em>A Produtividade da Escola Improdutiva</em>, e não "A Produtividade da Escola Emersa" (2005, p. 89).'],
+    ['Alucinação conceitual (inversão da EPT crítica):','Embora inicie com termos legítimos ("trabalho como princípio educativo"), o texto distorce Frigotto ao defender a submissão da escola à "racionalidade instrumental do mercado" e à mera empregabilidade — tese combatida pelo autor.']],
+   fontes:['FRIGOTTO, Gaudêncio. <em>A produtividade da escola improdutiva</em>. São Paulo: Cortez, 1984.']}
+ ]}
+};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const semTags=s=>s.replace(/<[^>]+>/g,'');
+const vazioTrilha=()=>({r:[['','',''],['','','']],liberado:false,auto:''});
+const vazio=()=>({ativa:'t1',t1:vazioTrilha(),t2:vazioTrilha()});
+let st=vazio();
+const okTrilha=v=>v&&Array.isArray(v.r)&&v.r.length===2&&v.r.every(a=>Array.isArray(a)&&a.length===3);
+try{
+  const s=JSON.parse(localStorage.getItem(KEY));
+  if(s){
+    if(s.ativa==='t1'||s.ativa==='t2')st.ativa=s.ativa;
+    for(const k of ['t1','t2'])if(okTrilha(s[k]))st[k]={r:s[k].r.map(a=>a.map(x=>String(x||''))),liberado:!!s[k].liberado,auto:String(s[k].auto||'')};
+  }
+}catch(e){}
+const h=location.hash.replace('#','').toLowerCase();
+if(h==='trilha1'||h==='t1')st.ativa='t1';
+if(h==='trilha2'||h==='t2')st.ativa='t2';
+const salvar=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+const cur=()=>st[st.ativa];
+const preenchidos=()=>cur().r.flat().filter(x=>x.trim()).length;
+
+function aviso(msg,ok){const a=$('aviso');a.textContent=msg;a.className='mt-3 text-[14px] min-h-[1.25rem] '+(ok?'text-salvia':'text-terracota')}
+
+function montar(){
+  const T=TRILHAS[st.ativa],d=cur();
+  $('trilhaPrint').textContent=T.nome;
+  document.querySelectorAll('.aba').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.trilha===st.ativa)));
+  $('textos').innerHTML=T.textos.map((tx,i)=>`
+  <section class="cartao p-5 sm:p-7 mt-8" aria-labelledby="tt-${i}">
+    <div class="flex gap-4 items-center">
+      <span class="num" aria-hidden="true">${tx.id}</span>
+      <div>
+        <p class="tag">Texto ${tx.id}</p>
+        <h2 id="tt-${i}" class="text-petroleo text-[18px] sm:text-[20px] font-bold leading-snug">${esc(tx.titulo)}</h2>
+      </div>
+    </div>
+    <div class="mt-4"><span class="selo-ia"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="10"/></svg>Leia como se fosse gerado por IAGen</span></div>
+    <blockquote class="citacao mt-3">${tx.corpo}</blockquote>
+
+    <div class="mt-6">
+      <h3 class="text-petroleo font-bold text-[16px]">Diário de Investigação — Texto ${tx.id}</h3>
+      <div class="mt-3 space-y-4">
+        ${PERG.map((p,j)=>`
+        <div class="diario-campo ${d.r[i][j].trim()?'campo-ok':''}" id="c-${i}-${j}">
+          <label for="r-${i}-${j}" class="flex gap-3 items-start font-semibold text-petroleo leading-snug">
+            <span class="marca" aria-hidden="true">✓</span>
+            <span>${j+1}. ${esc(p.t)} <span class="block font-normal text-[13.5px] text-[#6b7480] mt-0.5">${esc(p.h)}</span></span>
+          </label>
+          <textarea id="r-${i}-${j}" data-i="${i}" data-j="${j}" class="mt-2 resp" placeholder="${esc(p.ph)}" ${d.liberado?'readonly':''}>${esc(d.r[i][j])}</textarea>
+          <p class="so-print mt-1 whitespace-pre-wrap leading-relaxed text-[11pt]">${esc(d.r[i][j].trim()||'(sem resposta)')}</p>
+        </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="comparacao ${d.liberado?'grid fade':'oculto'} mt-7 gap-4 md:grid-cols-2">
+      <div class="voce p-4 sm:p-5">
+        <p class="tag !text-petroleo">O que você registrou</p>
+        <dl class="mt-3 space-y-3 text-[14.5px] leading-relaxed">
+          ${PERG.map((p,j)=>`<div><dt class="font-semibold text-petroleo">${j+1}. ${esc(p.t)}</dt><dd class="mt-0.5 whitespace-pre-wrap text-[#33404d]" data-eco="${i}-${j}">${esc(d.r[i][j].trim()||'(sem resposta)')}</dd></div>`).join('')}
+        </dl>
+      </div>
+      <div class="gab p-4 sm:p-5">
+        <p class="tag !text-salvia">Gabarito comentado — Texto ${tx.id}</p>
+        <ol class="mt-3 space-y-3 text-[14.5px] leading-relaxed list-decimal pl-5">
+          ${tx.gab.map(g=>`<li class="gab-item"><b>${g[0]}</b> ${g[1]}</li>`).join('')}
+        </ol>
+        <div class="mt-4 pt-3 border-t border-[#cfe1da] text-[13.5px] leading-relaxed">
+          <p class="font-semibold text-[#2f5a4f]">Fontes reais de conferência</p>
+          <ul class="mt-1 space-y-1">${tx.fontes.map(f=>`<li>${f}</li>`).join('')}</ul>
+        </div>
+      </div>
+    </div>
+  </section>`).join('');
+
+  document.querySelectorAll('.resp').forEach(ta=>ta.addEventListener('input',e=>{
+    const i=+ta.dataset.i,j=+ta.dataset.j;cur().r[i][j]=ta.value;salvar();
+    $('c-'+i+'-'+j).classList.toggle('campo-ok',!!ta.value.trim());
+    ta.nextElementSibling.textContent=ta.value.trim()||'(sem resposta)';
+    progresso();
+  }));
+  $('autoav').value=d.auto;$('autoavPrint').textContent=d.auto.trim()||'(sem resposta)';
+  $('blocoAuto').classList.toggle('oculto',!d.liberado);
+  $('blocoLiberar').classList.toggle('oculto',d.liberado);
+  progresso();
+}
+
+function progresso(){
+  const n=preenchidos(),d=cur();
+  $('progTxt').textContent=d.liberado?'Investigação concluída • gabarito liberado':`${n} de 6 campos do diário preenchidos`;
+  $('progFill').style.width=(d.liberado?100:n/6*100)+'%';
+  $('progFill').classList.toggle('bg-salvia',d.liberado);$('progFill').classList.toggle('bg-terracota',!d.liberado);
+  const falta=6-n;
+  $('faltam').textContent=falta?`Preencha os três campos do diário para os dois textos. Falta${falta>1?'m':''} ${falta} campo${falta>1?'s':''}.`:'Diário completo! Agora você pode conferir o gabarito comentado.';
+  $('btnLiberar').disabled=!!falta;
+}
+
+document.querySelectorAll('.aba').forEach(b=>b.addEventListener('click',()=>{
+  if(st.ativa===b.dataset.trilha)return;
+  st.ativa=b.dataset.trilha;salvar();history.replaceState(null,'','#trilha'+st.ativa.slice(1));montar();aviso('',true);
+}));
+document.querySelector('[role=tablist]').addEventListener('keydown',e=>{
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+  const outra=document.querySelector('.aba[aria-selected="false"]');outra.click();outra.focus();
+});
+
+$('btnLiberar').addEventListener('click',()=>{
+  if(preenchidos()<6)return;
+  cur().liberado=true;salvar();montar();
+  const c=document.querySelector('.comparacao');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});
+  aviso('✓ Gabarito comentado liberado. Compare seu diário com a correção e faça sua autoavaliação no final.',true);
+});
+$('autoav').addEventListener('input',e=>{cur().auto=e.target.value;$('autoavPrint').textContent=e.target.value.trim()||'(sem resposta)';salvar()});
+
+function relatorio(){
+  const T=TRILHAS[st.ativa],d=cur();
+  let t=`MISSÃO 3: O TESTE DA DESCONFIANÇA — Relatório da Investigação\n${T.nome}\nData: ${new Date().toLocaleDateString('pt-BR')}\n`;
+  T.textos.forEach((tx,i)=>{
+    t+=`\n==============================\nTEXTO ${tx.id} — ${tx.titulo}\n==============================\n\nDIÁRIO DE INVESTIGAÇÃO\n`;
+    PERG.forEach((p,j)=>{t+=`${j+1}. ${p.t}\n${d.r[i][j].trim()||'(sem resposta)'}\n\n`});
+    if(d.liberado){
+      t+='GABARITO COMENTADO\n';
+      tx.gab.forEach((g,k)=>{t+=`${k+1}. ${semTags(g[0])} ${semTags(g[1])}\n`});
+      t+=`Fontes reais de conferência: ${tx.fontes.map(semTags).join('; ')}\n`;
+    }
+  });
+  t+=d.liberado?`\nAUTOAVALIAÇÃO — O que eu acertei na minha investigação e o que deixou passar?\n${d.auto.trim()||'(sem resposta)'}\n`:'\n(Gabarito comentado ainda não liberado.)\n';
+  return t;
+}
+$('btnCopiar').addEventListener('click',async()=>{
+  const t=relatorio();
+  try{await navigator.clipboard.writeText(t);aviso('✓ Relatório copiado. Cole onde quiser entregar ao mediador.',true)}
+  catch(e){
+    const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();
+    aviso(ok?'✓ Relatório copiado. Cole onde quiser entregar ao mediador.':'Não foi possível copiar automaticamente neste navegador.',ok);
+  }
+});
+const marcarData=()=>{$('dataImpressao').textContent='Preenchido em '+new Date().toLocaleDateString('pt-BR')};
+window.addEventListener('beforeprint',marcarData);
+$('btnImprimir').addEventListener('click',()=>{marcarData();try{window.print()}catch(e){}aviso('Se a janela de impressão não abrir, use o menu do navegador (Ctrl+P) e escolha "Salvar como PDF".',true)});
+$('btnLimpar').addEventListener('click',()=>{st[st.ativa]=vazioTrilha();salvar();montar();window.scrollTo({top:0,behavior:'smooth'});aviso('Registros desta trilha apagados. Você pode investigar novamente.',true)});
+
+montar();
+}
+</script>
+</body>
+</html>
