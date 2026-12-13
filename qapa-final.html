@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missão 5: QAPA Final • Consolidação do Percurso</title>
+<meta name="claude:search" content="QAPA Final (Capítulo 3, página 25 do e-book, Missão 5): reavaliação rápida do percurso com 3 questões objetivas e feedback formativo, comparativo ao QAPA Inicial; reflexão aprofundada com 5 questões discursivas em dois eixos e contador de palavras; portfólio final com cópia e impressão em PDF. Salva no navegador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+if(window.tailwind)tailwind.config={theme:{extend:{colors:{papel:'#FAF9F6',petroleo:'#16324F',terracota:'#C85A32',salvia:'#4A7C6F'},fontFamily:{titulo:['Montserrat','system-ui','sans-serif'],texto:['Inter','system-ui','sans-serif']}}}}
+</script>
+<style>
+/* VOICE: formativo, sem nota — o fechamento honesto do percurso.
+   IDEA: reavaliação comparativa ao QAPA Inicial + reflexão discursiva em dois eixos.
+   COLOUR and TYPE: papel #FAF9F6, petróleo #16324F, terracota #C85A32, sálvia #4A7C6F; Montserrat + Inter.
+   LAYOUT: uma coluna de até 760px; duas etapas e um portfólio final. */
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light}
+body{margin:0;background:#FAF9F6;color:#1f2a36;font-family:Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;text-wrap:balance}
+.cartao{background:#fff;border:1px solid #ece8df;border-radius:18px;box-shadow:0 1px 2px rgba(22,50,79,.05)}
+.num{flex:none;width:36px;height:36px;border-radius:50%;background:#16324F;color:#fff;display:grid;place-items:center;font:700 15px Montserrat,sans-serif;transition:background .2s}
+.cartao.ok .num{background:#4A7C6F}
+.cartao.rev .num{background:#C85A32}
+.tag{font:600 12px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#C85A32}
+.op{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border:1.5px solid #dcd8cf;border-radius:14px;background:#fff;font-size:15.5px;line-height:1.5;color:#1f2a36;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+.op:hover{border-color:#16324F}
+.op .bola{flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;border:2px solid #b9b3a7;display:grid;place-items:center;transition:border-color .15s}
+.op[aria-checked="true"] .bola::after{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.op[aria-checked="true"][data-tom="ok"]{border-color:#4A7C6F;background:#f2f7f5}
+.op[aria-checked="true"][data-tom="ok"] .bola{border-color:#4A7C6F;color:#4A7C6F}
+.op[aria-checked="true"][data-tom="rev"]{border-color:#C85A32;background:#fdf5ef}
+.op[aria-checked="true"][data-tom="rev"] .bola{border-color:#C85A32;color:#C85A32}
+.op:focus-visible,button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #C85A32;outline-offset:2px}
+.fb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease,opacity .4s ease,margin .4s ease;opacity:0;margin-top:0}
+.fb.on{grid-template-rows:1fr;opacity:1;margin-top:16px}
+.fb>div{overflow:hidden}
+.fb-box{border-radius:14px;padding:14px 16px;border-left:4px solid;line-height:1.6;font-size:15.5px}
+.fb-ok{background:#eaf2ef;border-color:#4A7C6F;color:#1f3d36}
+.fb-rev{background:#fbefe5;border-color:#C85A32;color:#5a2a17}
+.campo{width:100%;border:1.5px solid #dcd8cf;border-radius:14px;padding:12px 14px;font:inherit;font-size:15.5px;line-height:1.55;background:#fff;color:#1f2a36;resize:vertical;transition:border-color .15s}
+.campo:focus{border-color:#16324F;outline:none}
+.campo.erro{border-color:#C85A32;background:#fffaf6}
+.rotulo{font:700 14px Montserrat,sans-serif;color:#16324F}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1.5px solid #dcd8cf;border-radius:14px;background:#fff;cursor:pointer;font-size:15.5px;line-height:1.5;transition:border-color .15s,background .15s}
+.chk:hover{border-color:#16324F}
+.chk input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:#4A7C6F;cursor:pointer}
+.chk:has(input:checked){border-color:#4A7C6F;background:#f2f7f5}
+.chk.erro{border-color:#C85A32;background:#fffaf6}
+.btn{min-height:44px;padding:10px 20px;border-radius:999px;font-weight:600;font-family:Montserrat,system-ui,sans-serif;font-size:15px;transition:background .15s,opacity .15s}
+.passo{display:flex;align-items:center;gap:8px;font:600 13px Montserrat,sans-serif;color:rgba(255,255,255,.65)}
+.passo i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(255,255,255,.4);font-size:12px}
+.passo.atual{color:#fff}.passo.atual i{background:#C85A32;border-color:#C85A32}
+.passo.feito{color:#cfe3dc}.passo.feito i{background:#4A7C6F;border-color:#4A7C6F}
+.salvo{opacity:0;transition:opacity .3s}.salvo.on{opacity:1}
+.fade{animation:entra .45s ease both}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}.fb,.bar{transition:none!important}}
+.rel h3{font:700 15.5px/1.4 Montserrat,sans-serif;color:#16324F}
+.rel .resp{background:#f6f4ef;border-radius:10px;padding:10px 12px;white-space:pre-wrap;line-height:1.55}
+.hidden{display:none}
+.so-print{display:none}
+@media print{
+  .no-print,#etapa1,#etapa2{display:none!important}
+  #etapa3{display:block!important}
+  .so-print{display:block!important}
+  body{background:#fff;font-size:11.5pt}
+  header{background:#fff!important;color:#16324F!important;border-bottom:2px solid #16324F}
+  header *{color:#16324F!important}
+  .cartao{box-shadow:none!important;border:1px solid #ccc!important}
+  .rel section{break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{margin:15mm}
+}
+</style>
+</head>
+<body class="min-h-screen">
+<header class="bg-petroleo text-white">
+  <div class="max-w-3xl mx-auto px-5 pt-8 pb-7">
+    <p class="tag !text-[#f0b49c]">Capítulo 3 • Página 25 • Missão 5</p>
+    <h1 class="mt-2 text-[27px] sm:text-[35px] font-extrabold leading-tight">Missão 5: QAPA Final</h1>
+    <p class="mt-1 text-[17px] sm:text-[19px] font-semibold text-white/95" style="font-family:Montserrat,sans-serif">Consolidação Metacognitiva e Síntese do Percurso</p>
+    <p class="mt-3 text-[14.5px] text-white/85">Instrumento de Fechamento da Trilha • Questionário de Autoinforme dos Processos Autorregulatórios (QAPA Final)</p>
+    <div class="mt-6 no-print" aria-live="polite">
+      <div class="flex flex-wrap gap-x-5 gap-y-2 mb-3">
+        <span class="passo" id="ps1"><i>1</i>Reavaliação do percurso</span>
+        <span class="passo" id="ps2"><i>2</i>Reflexão aprofundada</span>
+        <span class="passo" id="ps3"><i>✓</i>Portfólio</span>
+      </div>
+      <div class="flex justify-between text-[13px] font-medium text-white/85 mb-2"><span id="progTxt">0 de 8 itens preenchidos</span><span id="salvo" class="salvo">✓ salvo neste navegador</span></div>
+      <div class="h-2.5 rounded-full bg-white/15 overflow-hidden"><div id="progFill" class="bar h-full bg-terracota rounded-full transition-all duration-500" style="width:0%"></div></div>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-3xl mx-auto px-5 py-8">
+
+  <!-- ETAPA 1 -->
+  <section id="etapa1" aria-labelledby="t1">
+    <div class="cartao p-6 sm:p-7">
+      <p class="tag">Etapa 1 • Bloco A</p>
+      <h2 id="t1" class="mt-1 text-petroleo text-[21px] sm:text-[24px] font-extrabold leading-tight">Reavaliação Rápida de Percurso</h2>
+      <p class="mt-1 text-[14.5px] text-[#4b5562]">Comparativo ao QAPA Inicial</p>
+      <p class="mt-3 leading-relaxed"><strong class="text-petroleo">Objetivo:</strong> Avaliar sua evolução nos processos de Aprendizagem Autorregulada (Zimmerman) e Letramento Científico ao longo das cinco missões, identificando como você passou a gerenciar o uso da Inteligência Artificial Generativa (IAGen) sem abrir mão da sua voz autoral.</p>
+      <p class="mt-3 leading-relaxed rounded-xl p-4 bg-[#eef2f6]"><strong class="text-petroleo">Instrução:</strong> Marque a opção que melhor representa sua prática ao concluir esta trilha.</p>
+    </div>
+    <div id="questoes" class="mt-6 space-y-5"></div>
+    <div class="mt-7 no-print">
+      <button type="button" id="btnAvancar" class="btn w-full sm:w-auto bg-petroleo text-white hover:bg-[#0f2439]">Avançar para a Reflexão Aprofundada →</button>
+      <p id="aviso1" class="mt-3 text-[14px] min-h-[1.25rem] text-terracota" role="status"></p>
+    </div>
+  </section>
+
+  <!-- ETAPA 2 -->
+  <section id="etapa2" class="hidden" aria-labelledby="t2">
+    <div class="cartao p-6 sm:p-7" style="border-top:6px solid #4A7C6F">
+      <p class="tag !text-salvia">Etapa 2 • Bloco B</p>
+      <h2 id="t2" class="mt-1 text-petroleo text-[21px] sm:text-[24px] font-extrabold leading-tight">Reflexão Aprofundada sobre o Percurso</h2>
+      <p class="mt-3 leading-relaxed">Responda às 5 questões discursivas com suas próprias palavras, usando exemplos concretos das missões que você realizou.</p>
+    </div>
+    <div id="discursivas" class="mt-5"></div>
+    <div class="mt-7 flex flex-wrap gap-3 no-print">
+      <button type="button" id="btnVoltar1" class="btn bg-white text-petroleo border-[1.5px] border-petroleo hover:bg-[#eef2f6]">← Voltar à Reavaliação</button>
+      <button type="button" id="btnConcluir" class="btn bg-salvia text-white hover:bg-[#3d685d]">Gerar Portfólio do QAPA Final</button>
+    </div>
+    <p id="aviso2" class="mt-3 text-[14px] min-h-[1.25rem] text-terracota no-print" role="status"></p>
+  </section>
+
+  <!-- PORTFÓLIO -->
+  <section id="etapa3" class="hidden" aria-labelledby="t3">
+    <div class="cartao fade p-6 sm:p-8" style="border-top:6px solid #4A7C6F">
+      <p class="tag !text-salvia">Relatório final</p>
+      <h2 id="t3" class="mt-1 text-petroleo text-[22px] sm:text-[26px] font-extrabold leading-tight">Portfólio do QAPA Final</h2>
+      <p class="mt-1 text-[14.5px] text-[#4b5562]">Missão 5 • Consolidação Metacognitiva e Síntese do Percurso • <span id="dataRel"></span></p>
+      <div id="relatorio" class="rel mt-6 space-y-6"></div>
+    </div>
+    <div class="no-print mt-6 cartao p-6 sm:p-7">
+      <h2 class="text-petroleo text-[18px] font-bold">Guardar meu registro</h2>
+      <p class="mt-1 text-[14.5px] text-[#4b5562]">Suas respostas ficam salvas automaticamente neste navegador. Compare este portfólio com o do QAPA Inicial para enxergar sua evolução.</p>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <button type="button" id="btnCopiar" class="btn bg-petroleo text-white hover:bg-[#0f2439]">Copiar Respostas Completas</button>
+        <button type="button" id="btnImprimir" class="btn bg-white text-petroleo border-[1.5px] border-petroleo hover:bg-[#eef2f6]">Imprimir / Salvar em PDF</button>
+        <button type="button" id="btnEditar" class="btn text-petroleo underline underline-offset-2 px-2">Editar respostas</button>
+        <button type="button" id="btnLimpar" class="btn text-terracota underline underline-offset-2 px-2">Recomeçar</button>
+      </div>
+      <p id="aviso3" class="mt-3 text-[14px] min-h-[1.25rem]" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="max-w-3xl mx-auto px-5 pb-10 text-[13px] text-[#6b7480] no-print">
+  QAPA Final do e-book (Capítulo 3, página 25). As respostas ficam salvas apenas neste navegador.
+</footer>
+
+<script>
+{
+const KEY='qapa-final';
+const MINP=10; // mínimo de palavras por resposta discursiva
+const Q=[
+ {tema:'Planejamento e conhecimento prévio antes da IAGen',
+  ops:['Passo a levantar o que já sei e a definir objetivos claros antes de abrir a IAGen;','Faço um planejamento rápido na maioria das vezes, mas ainda preciso me policiar para não pedir ideias antes de pensar;','Ainda tenho dificuldade para planejar antes de iniciar a conversa com a ferramenta.'],
+  fb:['Excelente evolução! Ativar seu repertório prévio antes de interagir com a máquina consolida sua autonomia cognitiva.',
+      'Bom avanço! Manter a vigilância sobre esse hábito impede que a estrutura do algoritmo substitua o seu próprio raciocínio.',
+      'Reconhecer essa dificuldade já é um passo autorregulatório importante. Nas próximas produções, use o roteiro de planejamento da Missão 1 como apoio antes de abrir o chat.']},
+ {tema:'Gestão de tempo e espaço para checagem científica',
+  ops:['Consigo reservar tempo intencional para ler, formular comandos e verificar fontes científicas reais;','Organizo meu tempo na medida do possível, ajustando quando surgem imprevistos;','Ainda deixo a escrita ou a conferência das referências para a última hora.'],
+  fb:['Ótima consolidação! Garantir tempo para a checagem científica é o que sustenta o rigor acadêmico na prática.',
+      'Importante: mesmo nos ajustes de rotina, preserve sempre a etapa de conferência das fontes antes de validar qualquer texto.',
+      'Ponto de atenção: a pressa é o principal gatilho para aceitar respostas superficiais ou alucinações sem verificação.']},
+ {tema:'Autoeficácia e agência autoral',
+  ops:['Tenho convicção de que sou o(a) autor(a) do meu texto e uso a IAGen apenas como apoio crítico;','Sinto maior segurança na minha escrita hoje, embora ainda precise treinar meu estilo acadêmico;','Ainda me sinto inseguro(a) para escrever sem depender fortemente das sugestões da ferramenta.'],
+  fb:['Postura autoral consolidada! Você assumiu o protagonismo intelectual e ético sobre o que produz e assina.',
+      'Caminho consistente: a escrita acadêmica se aprimora continuamente com leitura, prática e revisão crítica.',
+      'Lembre-se: a fluência gramatical da máquina não substitui sua compreensão conceitual. Use os Modelos 1 e 2 sempre a partir dos seus próprios rascunhos.']}
+];
+const EIXOS=[
+ {nome:'Eixo 1 — Como você avalia o que a ferramenta devolve',cor:'#16324F',itens:[0,1]},
+ {nome:'Eixo 2 — O que você reconhece sobre os seus limites e os da ferramenta',cor:'#4A7C6F',itens:[2,3,4]}
+];
+const D=[
+ {t:'O critério de aceitação',p:'Ao longo do percurso, como você decidiu se o que a ferramenta devolveu podia ser usado? O que fez você desconfiar de alguma resposta? Para julgar se a resposta servia, você precisou de conhecimento próprio sobre o assunto? Explique.'},
+ {t:'O ajuste durante o trabalho',p:'Em algum momento você percebeu que o seu modo de trabalhar com a ferramenta não estava funcionando? O que fez você perceber isso e como você ajustou seus comandos (prompts) ou sua estratégia de consulta na hora? Explique.'},
+ {t:'Os limites de cada lado',p:'Neste percurso, quais dificuldades vieram de você e quais vieram da ferramenta? Em que momentos o apoio da ferramenta compensou uma dificuldade sua e em que momentos ela não bastou? O que você fez quando não bastou?'},
+ {t:'O que mudou no percurso',p:'Comparando o início e o fim, o que mudou na forma como você planeja, acompanha e avalia o próprio trabalho quando usa a ferramenta? O que continuou difícil?'},
+ {t:'O que fica para a prática',p:'Quem conduziu o raciocínio nas atividades, você ou a ferramenta? Justifique com um momento do percurso. Pensando na sua formação e na sua atuação profissional, o que você levaria desta experiência e o que não levaria?'}
+];
+const LETRA='abc';
+const eixoDe=i=>EIXOS.find(e=>e.itens.includes(i));
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const palavras=t=>(t.trim().match(/\S+/g)||[]).length;
+const ok=t=>palavras(t)>=MINP;
+const vazio=()=>({etapa:1,op:[null,null,null],d:['','','','','']});
+let st=vazio();
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object'){const v=vazio();
+  st={etapa:[1,2,3].includes(s.etapa)?s.etapa:1,
+      op:Array.isArray(s.op)&&s.op.length===3?s.op.map(x=>Number.isInteger(x)&&x>=0&&x<3?x:null):v.op,
+      d:Array.isArray(s.d)&&s.d.length===5?s.d.map(x=>typeof x==='string'?x:''):v.d}}}catch(e){}
+let tSalvo;
+const salvar=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}const s=$('salvo');s.classList.add('on');clearTimeout(tSalvo);tSalvo=setTimeout(()=>s.classList.remove('on'),1400)};
+
+/* ---------- Etapa 1 ---------- */
+$('questoes').innerHTML=Q.map((q,i)=>`
+ <article class="cartao p-5 sm:p-7" id="q${i}">
+  <div class="flex gap-4 items-start">
+   <span class="num" aria-hidden="true">${i+1}</span>
+   <div class="flex-1"><h3 class="text-petroleo text-[17px] sm:text-[18.5px] font-bold leading-snug" id="p${i}">${esc(q.tema)}</h3></div>
+  </div>
+  <div class="mt-5 space-y-2.5" role="radiogroup" aria-labelledby="p${i}">
+   ${q.ops.map((o,k)=>`<button type="button" class="op" role="radio" aria-checked="false" data-q="${i}" data-o="${k}" data-tom="${k===0?'ok':'rev'}"><span class="bola" aria-hidden="true"></span><span>${esc(o)}</span></button>`).join('')}
+  </div>
+  <div class="fb" id="fb${i}" aria-live="polite"><div><div class="fb-box" id="fbt${i}"></div></div></div>
+ </article>`).join('');
+
+/* ---------- Etapa 2 ---------- */
+$('discursivas').innerHTML=EIXOS.map(e=>`
+ <div class="mt-7 first:mt-2">
+  <h3 class="text-[16px] sm:text-[17px] font-bold leading-snug pb-2 border-b-2" style="color:${e.cor};border-color:${e.cor}">${esc(e.nome)}</h3>
+  <div class="mt-4 space-y-5">
+   ${e.itens.map(i=>`
+   <article class="cartao p-5 sm:p-7" id="cd${i}">
+    <div class="flex gap-4 items-start">
+     <span class="num" aria-hidden="true">${i+1}</span>
+     <div class="flex-1">
+      <label for="d${i}" class="block text-petroleo text-[17px] font-bold leading-snug" style="font-family:Montserrat,sans-serif">${esc(D[i].t)}</label>
+      <p class="mt-1 text-[15px] leading-relaxed text-[#4b5562]" id="d${i}-o">${esc(D[i].p)}</p>
+     </div>
+    </div>
+    <textarea id="d${i}" rows="7" class="campo mt-4" aria-describedby="d${i}-o d${i}-c" aria-required="true" placeholder="Escreva aqui com suas próprias palavras...">${esc(st.d[i])}</textarea>
+    <p class="mt-1 text-[12.5px] text-[#6b7480]" id="d${i}-c"></p>
+   </article>`).join('')}
+  </div>
+ </div>`).join('');
+
+/* ---------- Render ---------- */
+function contador(i){const el=$('d'+i+'-c'),n=palavras(st.d[i]);el.textContent=n>=MINP?`✓ ${n} palavra${n===1?'':'s'}`:`${n} palavra${n===1?'':'s'} • mínimo de ${MINP}`;el.style.color=n>=MINP?'#4A7C6F':'#6b7480'}
+const total=()=>st.op.filter(o=>o!==null).length+st.d.filter(ok).length;
+function renderQ(){
+  Q.forEach((q,i)=>{
+    const o=st.op[i],card=$('q'+i);
+    card.querySelectorAll('.op').forEach(b=>{const on=+b.dataset.o===o;b.setAttribute('aria-checked',on);b.tabIndex=(on||(o===null&&b.dataset.o==='0'))?0:-1});
+    card.classList.toggle('ok',o===0);card.classList.toggle('rev',o!==null&&o>0);
+    const fb=$('fb'+i),t=$('fbt'+i);
+    if(o!==null){t.className='fb-box '+(o===0?'fb-ok':'fb-rev');t.textContent=q.fb[o];fb.classList.add('on')}else fb.classList.remove('on');
+  });
+  D.forEach((_,i)=>{contador(i);$('cd'+i).classList.toggle('ok',ok(st.d[i]))});
+}
+function renderProg(){
+  const n=total(),fim=st.etapa===3;
+  $('progFill').style.width=(n/8*100)+'%';
+  $('progTxt').textContent=fim?'8 de 8 itens • portfólio pronto':`${n} de 8 itens preenchidos`;
+  $('progFill').classList.toggle('bg-salvia',fim);$('progFill').classList.toggle('bg-terracota',!fim);
+  [1,2,3].forEach(k=>{const p=$('ps'+k);p.classList.toggle('atual',k===st.etapa);p.classList.toggle('feito',k<st.etapa)});
+}
+function mostrar(etapa,rolar=true){
+  st.etapa=etapa;salvar();
+  [1,2,3].forEach(k=>$('etapa'+k).classList.toggle('hidden',k!==etapa));
+  if(etapa===3)renderRel();
+  renderProg();
+  if(rolar)window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+const focar=(alvo,avisoId,msg)=>{$(avisoId).textContent=msg;alvo.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>alvo.focus({preventScroll:true}),300)};
+
+/* ---------- Eventos Etapa 1 ---------- */
+const box=$('questoes');
+box.addEventListener('click',e=>{const b=e.target.closest('.op');if(!b)return;st.op[+b.dataset.q]=+b.dataset.o;salvar();renderQ();renderProg()});
+box.addEventListener('keydown',e=>{
+  const b=e.target.closest('.op');if(!b)return;
+  const ks={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1};if(!(e.key in ks))return;
+  e.preventDefault();const ops=[...b.parentNode.querySelectorAll('.op')];const nx=ops[(ops.indexOf(b)+ks[e.key]+3)%3];nx.focus();nx.click();
+});
+$('btnAvancar').addEventListener('click',()=>{
+  const i=st.op.findIndex(o=>o===null);
+  if(i>=0){focar($('q'+i).querySelector('.op'),'aviso1',`Marque uma alternativa na Questão ${i+1}.`);return}
+  $('aviso1').textContent='';mostrar(2);
+});
+
+/* ---------- Eventos Etapa 2 ---------- */
+$('discursivas').addEventListener('input',e=>{
+  const t=e.target;if(t.tagName!=='TEXTAREA')return;const i=+t.id.slice(1);
+  st.d[i]=t.value;t.classList.remove('erro');$('aviso2').textContent='';contador(i);$('cd'+i).classList.toggle('ok',ok(t.value));salvar();renderProg();
+});
+$('btnVoltar1').addEventListener('click',()=>mostrar(1));
+$('btnConcluir').addEventListener('click',()=>{
+  document.querySelectorAll('#discursivas .campo').forEach(c=>c.classList.remove('erro'));
+  const i=st.d.findIndex(t=>!ok(t));
+  if(i>=0){const a=$('d'+i);a.classList.add('erro');focar(a,'aviso2',`Responda à Questão ${i+1} (${D[i].t}) com pelo menos ${MINP} palavras.`);return}
+  $('aviso2').textContent='';mostrar(3);
+});
+
+/* ---------- Portfólio ---------- */
+const hoje=()=>new Date().toLocaleDateString('pt-BR');
+const resp=t=>t&&t.trim()?esc(t.trim()):'<em class="text-[#8a8f96]">(não preenchido)</em>';
+function renderRel(){
+  $('dataRel').textContent='Preenchido em '+hoje();
+  const a=Q.map((q,i)=>{const o=st.op[i];return`
+   <section>
+    <p class="tag">Questão ${i+1}</p>
+    <h3 class="mt-1">${esc(q.tema)}</h3>
+    <p class="mt-2"><strong>Alternativa marcada:</strong> ${o===null?'<em class="text-[#8a8f96]">(nenhuma)</em>':`${LETRA[o]}) ${esc(q.ops[o])}`}</p>
+    ${o===null?'':`<p class="mt-2 fb-box ${o===0?'fb-ok':'fb-rev'} !text-[14.5px]"><strong>Feedback formativo:</strong> ${esc(q.fb[o])}</p>`}
+   </section>`}).join('');
+  const b=EIXOS.map(e=>`
+   <p class="font-bold text-[15px]" style="color:${e.cor};font-family:Montserrat,sans-serif">${esc(e.nome)}</p>
+   ${e.itens.map(i=>`<section><p class="tag">Questão ${i+1} • ${palavras(st.d[i])} palavras</p><h3 class="mt-1">${esc(D[i].t)}</h3><p class="mt-1 text-[14px] text-[#4b5562]">${esc(D[i].p)}</p><div class="resp mt-2">${resp(st.d[i])}</div></section>`).join('')}`).join('');
+  $('relatorio').innerHTML=`
+   <div><h3 class="!text-[17px] border-b-2 border-petroleo pb-1">Etapa 1 — Reavaliação Rápida de Percurso (Bloco A)</h3></div>
+   ${a}
+   <div class="pt-2"><h3 class="!text-[17px] border-b-2 border-salvia pb-1">Etapa 2 — Reflexão Aprofundada sobre o Percurso (Bloco B)</h3></div>
+   ${b}`;
+}
+function textoRegistro(){
+  let t=`MISSÃO 5: QAPA FINAL — PORTFÓLIO DE CONSOLIDAÇÃO DO PERCURSO\nCapítulo 3 — Página 25\nData: ${hoje()}\n\n== ETAPA 1 — REAVALIAÇÃO RÁPIDA DE PERCURSO (BLOCO A) ==\n\n`;
+  Q.forEach((q,i)=>{const o=st.op[i];
+    t+=`${i+1}. ${q.tema}\nAlternativa marcada: ${o===null?'(nenhuma)':LETRA[o]+') '+q.ops[o]}\n`;
+    if(o!==null)t+=`Feedback formativo: ${q.fb[o]}\n`;t+='\n'});
+  t+='== ETAPA 2 — REFLEXÃO APROFUNDADA SOBRE O PERCURSO (BLOCO B) ==\n';
+  EIXOS.forEach(e=>{t+=`\n${e.nome}\n\n`;e.itens.forEach(i=>{t+=`${i+1}. ${D[i].t}\n${D[i].p}\nResposta: ${st.d[i].trim()||'(não preenchido)'}\n\n`})});
+  return t;
+}
+const aviso=(m,bom)=>{const a=$('aviso3');a.textContent=m;a.style.color=bom?'#4A7C6F':'#C85A32';clearTimeout(aviso.t);aviso.t=setTimeout(()=>a.textContent='',5000)};
+$('btnCopiar').addEventListener('click',async()=>{
+  const t=textoRegistro();
+  try{await navigator.clipboard.writeText(t);aviso('✓ Respostas copiadas. Cole onde quiser guardar ou entregar.',true)}
+  catch(e){
+    const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    let c=false;try{c=document.execCommand('copy')}catch(_){}ta.remove();
+    aviso(c?'✓ Respostas copiadas. Cole onde quiser guardar ou entregar.':'Não foi possível copiar automaticamente neste navegador.',c);
+  }
+});
+window.addEventListener('beforeprint',renderRel);
+$('btnImprimir').addEventListener('click',()=>{renderRel();try{window.print()}catch(e){}aviso('Se a janela de impressão não abrir, use o menu do navegador (Ctrl+P) e escolha "Salvar como PDF".',true)});
+$('btnEditar').addEventListener('click',()=>mostrar(1));
+$('btnLimpar').addEventListener('click',()=>{st=vazio();salvar();document.querySelectorAll('textarea').forEach(t=>t.value='');renderQ();mostrar(1)});
+
+renderQ();mostrar(st.etapa,false);
+}
+</script>
+</body>
+</html>
